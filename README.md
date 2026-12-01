@@ -388,6 +388,8 @@ OpenAI-compatible endpoint: `https://generativelanguage.googleapis.com/v1beta/op
 
 VS Code + JetBrains coding extension (and CLI) with a built-in OpenAI-compatible gateway at `https://ai-gateway.kilo.ai/api/v1`. Kilo was acquired by Anaconda.
 
+> Referral: subscribe to a monthly Kilo Pass via <https://share.kilo.ai/mzbaajiR> and we each get a **50% Kilo Pass credit bonus** (up to 5 referrals for me).
+
 Free: `:free` models and the `kilo-auto/free` router, 200 req/hour per IP (anonymous or signed in). Current free models include Nemotron 3 Ultra / 3.5 Super VL / 3.5 Lightning / 3 Nano Omni, Ling 3.2 Flash, ERNIE 5.5 Flash Preview, Flint, Beam 1.0, Particle-1, LFM3-1.7B and Dots3-Note Preview.
 BYOK supported with no Kilo markup (5% processing fee on credit purchases). Kilo Pass ($19/$49/$199 per month) adds up to 50% bonus credits.
 
