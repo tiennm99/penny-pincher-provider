@@ -299,6 +299,22 @@ Source: <https://devpass.llmgateway.io/pricing.md>, <https://llmgateway.io/prici
 
 *Checked Nov 20, 2026.*
 
+### [Kiro](https://kiro.dev/pricing/)
+
+AWS's agentic IDE and CLI, built on Amazon Bedrock. **Kiro Free: $0, 50 credits/month** on open-weight models and Claude
+Sonnet 4.5; sign in with GitHub, Google or AWS Builder ID. Paid: **Pro $20** (1,000 credits), **Pro+ $40** (2,000),
+**Pro Max $100** (5,000), **Power $200** (10,000) per user per month; add-on credits $0.04 each. First upgrade to Pro
+gives the rest of the month free plus 500 trial credits.
+
+Works only inside Kiro (IDE, CLI, web, mobile, ACP-compatible IDEs): no API key on Free, and routing requests through
+third-party harnesses is not permitted.
+
+**Warning:** Free-tier content may be used for service improvement, including model training (opt out in settings).
+
+Source: <https://kiro.dev/pricing/>, <https://kiro.dev/docs/privacy-and-security/data-protection/>
+
+*Checked Dec 9, 2026.*
+
 ---
 
 ## Free Providers
