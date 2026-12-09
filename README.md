@@ -33,6 +33,65 @@ native on macOS, Windows, and Linux.
 Monthly subscriptions with a request, credit, or allowance quota instead of pure pay-per-token billing,
 compatible with Claude Code, Cursor, Cline, and similar tools.
 
+### [NanoGPT](https://nano-gpt.com/pricing)
+
+Pay-as-you-go gateway for every major model (no markup over list prices), plus an optional **Pro subscription:
+$12/month — 60 million included input tokens per week** on subscription models (web + API; output on included models
+is free, cached input counts in full), **100 images/day** on 4 image models, and 5% off eligible paid text models.
+Resets every Monday 00:00 UTC; closed models (Claude, GPT, Gemini, Grok), video, and voice are billed from balance.
+
+Subscription models include GLM-5.3 / 5.3-Flash, Kimi K2.6 / K2.7 Code, MiniMax M3 / M3.1 Flash, DeepSeek V4.1 Flash /
+V4 Pro, MiMo-V2.6-Pro / -Flash, Qwen3.8-27B / Flash, Nemotron 3 Ultra. OpenAI-compatible at
+`https://api.nano-gpt.com/api/v1` (also `/messages` and `/responses`); use `https://api.nano-gpt.com/api/subscription/v1`
+to keep requests on the subscription only. Pay-as-you-go deposits start at $1 (card).
+
+> Referral: <https://nano-gpt.com/r/KRRRwQj4> (code: `KRRRwQj4`) — **5% off** eligible usage.
+
+Source: <https://nano-gpt.com/pricing>, <https://docs.nano-gpt.com/api-reference/endpoint/subscription-usage>
+
+*Checked Nov 20, 2026.*
+
+### Alibaba Cloud Model Studio
+
+> Referral: sign up through <https://www.alibabacloud.com/campaign/benefits?referral_code=A92LU5> (code: `A92LU5`) to try
+> Token Plan, with Qwen and leading third-party models through OpenAI-compatible APIs.
+
+#### [Token Plan](https://www.alibabacloud.com/help/en/model-studio/token-plan-overview)
+
+Credit-based subscription (Singapore region only), monthly quota, no weekly cap. Tools: Claude Code, Cursor, Codex,
+Qwen Code, Qoder, OpenClaw, Hermes Agent, TRAE, DeepSeek Harness.
+
+**Personal Edition** (quotas raised Nov 9, 2026):
+- Lite: **$6/month** — 20,000 Credits (new-user price **$3** for accounts that never bought a Personal plan, until Nov 30, 2026 UTC+8)
+- Essential: **$10/month** — 45,000 Credits (new-user price **$5** for accounts that never bought a Personal plan, until Nov 30, 2026 UTC+8)
+- Standard: **$18/month** — 80,000 Credits
+- Pro: **$43/month** — 200,000 Credits
+- Extra bundle: $15 — 20,000 Credits (up to 5, needs an active plan)
+
+**Team Edition** (per seat, no training on your data):
+- Standard: **$20/seat/month** — 25,000 Credits
+- Advanced: **$75/seat/month** — 100,000 Credits
+- Premium: **$180/seat/month** — 250,000 Credits
+- Shared quota pack: **$700** — 625,000 Credits
+
+Models (Personal): auto, qwen4-max, qwen3.8-max, qwen3.8-flash, qwen3.7-max, qwen3.7-plus, qwen3.6-flash,
+deepseek-v4.1-flash, deepseek-v4-pro, glm-5.3, glm-5.2, plus image (qwen-image-3.0-pro, wan2.7-image/-pro), audio, and
+video (wan3.0-video, HappyHorse 1.1). Team Edition adds qwen3.6-plus, kimi-k2.7-code/k2.6/k2.5, glm-5.1/5, MiniMax-M2.5.
+
+#### [Coding Plan](https://www.alibabacloud.com/help/en/model-studio/coding-plan)
+
+Pro plan: **$50/month** — 6,000 req/5-hour, 45,000 req/week, 90,000 req/month.
+
+Models (exact versions only): qwen3.7-plus, qwen3.6-plus, kimi-k2.5, glm-5, MiniMax-M2.5 (recommended); qwen3.5-plus.
+Endpoints: OpenAI `https://coding-intl.dashscope.aliyuncs.com/v1`, Anthropic `.../apps/anthropic`.
+Tools: Claude Code, Cursor, Cline, Codex, OpenCode, Qwen Code, Qoder, Kilo CLI, OpenClaw, Hermes Agent, and more.
+Lite closed to new subscribers (Mar 20, 2026) and to renewals/upgrades (Apr 13, 2026).
+
+**Note:** limited slots, restocked daily at 00:00 UTC+8 (first come, first served). As of Jun 5, 2026 it was effectively
+unbuyable (purchase not re-tested Nov 2026).
+
+*Checked Nov 20, 2026.*
+
 ### [Z.ai](https://z.ai/subscribe)
 
 GLM Coding Plan, credit-based since Jul 30, 2026. **Lite $18 / Pro $80 / Max $168 per month** (quarterly −20%,
@@ -78,47 +137,6 @@ Models: `k3.1-pro` (K3.1 Pro, thinking only), `k3.1-pro-highspeed` (Pro+), `k3`,
 > Referral (code: `C8CJ6F`) — sign up or subscribe via my link and we each get a guaranteed benefit, up to **1-Year Membership Credits**:
 > - Sign up: <https://kimi-bot.com/activities/viral-referral/share?scenario=invite&from=share_poster&invitation_code=C8CJ6F>
 > - Subscribe: <https://kimi-bot.com/activities/viral-referral/share?scenario=subscribe&from=share_poster&invitation_code=C8CJ6F>
-
-*Checked Nov 20, 2026.*
-
-### Alibaba Cloud Model Studio
-
-> Referral: sign up through <https://www.alibabacloud.com/campaign/benefits?referral_code=A92LU5> (code: `A92LU5`) to try
-> Token Plan, with Qwen and leading third-party models through OpenAI-compatible APIs.
-
-#### [Token Plan](https://www.alibabacloud.com/help/en/model-studio/token-plan-overview)
-
-Credit-based subscription (Singapore region only), monthly quota, no weekly cap. Tools: Claude Code, Cursor, Codex,
-Qwen Code, Qoder, OpenClaw, Hermes Agent, TRAE, DeepSeek Harness.
-
-**Personal Edition** (quotas raised Nov 9, 2026):
-- Lite: **$6/month** — 20,000 Credits (new-user price **$3** for accounts that never bought a Personal plan, until Nov 30, 2026 UTC+8)
-- Essential: **$10/month** — 45,000 Credits (new-user price **$5** for accounts that never bought a Personal plan, until Nov 30, 2026 UTC+8)
-- Standard: **$18/month** — 80,000 Credits
-- Pro: **$43/month** — 200,000 Credits
-- Extra bundle: $15 — 20,000 Credits (up to 5, needs an active plan)
-
-**Team Edition** (per seat, no training on your data):
-- Standard: **$20/seat/month** — 25,000 Credits
-- Advanced: **$75/seat/month** — 100,000 Credits
-- Premium: **$180/seat/month** — 250,000 Credits
-- Shared quota pack: **$700** — 625,000 Credits
-
-Models (Personal): auto, qwen4-max, qwen3.8-max, qwen3.8-flash, qwen3.7-max, qwen3.7-plus, qwen3.6-flash,
-deepseek-v4.1-flash, deepseek-v4-pro, glm-5.3, glm-5.2, plus image (qwen-image-3.0-pro, wan2.7-image/-pro), audio, and
-video (wan3.0-video, HappyHorse 1.1). Team Edition adds qwen3.6-plus, kimi-k2.7-code/k2.6/k2.5, glm-5.1/5, MiniMax-M2.5.
-
-#### [Coding Plan](https://www.alibabacloud.com/help/en/model-studio/coding-plan)
-
-Pro plan: **$50/month** — 6,000 req/5-hour, 45,000 req/week, 90,000 req/month.
-
-Models (exact versions only): qwen3.7-plus, qwen3.6-plus, kimi-k2.5, glm-5, MiniMax-M2.5 (recommended); qwen3.5-plus.
-Endpoints: OpenAI `https://coding-intl.dashscope.aliyuncs.com/v1`, Anthropic `.../apps/anthropic`.
-Tools: Claude Code, Cursor, Cline, Codex, OpenCode, Qwen Code, Qoder, Kilo CLI, OpenClaw, Hermes Agent, and more.
-Lite closed to new subscribers (Mar 20, 2026) and to renewals/upgrades (Apr 13, 2026).
-
-**Note:** limited slots, restocked daily at 00:00 UTC+8 (first come, first served). As of Jun 5, 2026 it was effectively
-unbuyable (purchase not re-tested Nov 2026).
 
 *Checked Nov 20, 2026.*
 
@@ -195,24 +213,6 @@ Models: 18 LLMs incl. DeepSeek V4.1 Flash / V4 Pro, GLM-5.3-Flash / 5.2, Kimi K2
 MiniMax M2.5. Tools: Claude Code, Codex, Cursor, OpenClaw (20+ supported).
 
 Source: <https://www.atlascloud.ai/coding-plan>
-
-*Checked Nov 20, 2026.*
-
-### [NanoGPT](https://nano-gpt.com/pricing)
-
-Pay-as-you-go gateway for every major model (no markup over list prices), plus an optional **Pro subscription:
-$12/month — 60 million included input tokens per week** on subscription models (web + API; output on included models
-is free, cached input counts in full), **100 images/day** on 4 image models, and 5% off eligible paid text models.
-Resets every Monday 00:00 UTC; closed models (Claude, GPT, Gemini, Grok), video, and voice are billed from balance.
-
-Subscription models include GLM-5.3 / 5.3-Flash, Kimi K2.6 / K2.7 Code, MiniMax M3 / M3.1 Flash, DeepSeek V4.1 Flash /
-V4 Pro, MiMo-V2.6-Pro / -Flash, Qwen3.8-27B / Flash, Nemotron 3 Ultra. OpenAI-compatible at
-`https://api.nano-gpt.com/api/v1` (also `/messages` and `/responses`); use `https://api.nano-gpt.com/api/subscription/v1`
-to keep requests on the subscription only. Pay-as-you-go deposits start at $1 (card).
-
-> Referral: <https://nano-gpt.com/r/KRRRwQj4> (code: `KRRRwQj4`) — **5% off** eligible usage.
-
-Source: <https://nano-gpt.com/pricing>, <https://docs.nano-gpt.com/api-reference/endpoint/subscription-usage>
 
 *Checked Nov 20, 2026.*
 
