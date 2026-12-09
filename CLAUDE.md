@@ -15,6 +15,9 @@ When adding a new provider to README.md, include:
 - Source link for verification
 - A closing line with the date information was verified (format: `*Checked MMM DD, YYYY.*`)
 
+To find and validate new free providers, use the `find-free-providers` skill
+(`.claude/skills/find-free-providers/`).
+
 ## Structure
 
 README.md is organized into sections:
