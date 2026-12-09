@@ -752,6 +752,50 @@ Source: <https://cloud.baidu.cn/doc/qianfan/s/Imi2rpirg>
 
 *Checked Nov 20, 2026.*
 
+### [Command Code — Provider API](https://commandcode.ai/docs/provider)
+
+Coding-agent CLI whose Provider API serves open and closed models through OpenAI- and Anthropic-compatible endpoints,
+pay as you go with no markup. No plan is needed, but an account must hold **at least $1 of credits** to start a session.
+
+Free `:free` models (requests cost no credits, limits per account per day, reset 00:00 UTC):
+
+| Model ID | Daily limit | Free until |
+|---|---|---|
+| `stealth/glyph-cluster:free` | 1,000 req | Stealth preview lasts |
+| `stealth/tinsel-alpha:free` | No limit | Stealth preview lasts |
+| `stealth/crux-alpha:free` | 400 req | Stealth preview lasts |
+| `recursive/flint-v1.1:free` | 1,000 req | Free tier lasts |
+| `reflection/beam-contributor:free` | 1,000 req | Free tier lasts |
+| `subquadratic/subq-savant-1.4:free` | 2,000 req | Dec 13, 2026 00:00 UTC |
+| `meta/muse-ember-1.1:free` | 1,000 req | Dec 15, 2026 |
+
+OpenAI-compatible at `https://api.commandcode.ai/provider/v1` (`/chat/completions`, `/responses`; `/messages` for
+Anthropic format). Plans: Go $1/month, GOAT $10, Pro $20, Max $100 / $200.
+
+**Warning:** the stealth models, Flint and Beam may keep prompts and outputs and train on them (they refuse to run with
+`CMD_ZDR=1`); SubQ Savant and Muse Ember run with zero data retention.
+
+Source: <https://commandcode.ai/docs/provider>, <https://commandcode.ai/docs/resources/pricing-limits>
+
+*Checked Dec 9, 2026.*
+
+### [ZenMux](https://zenmux.ai/models)
+
+Singapore-based LLM gateway (230 models) with OpenAI, Anthropic and Gemini-format APIs.
+
+Free models at $0/M input and output: `z-ai/glm-4.7-flash-free` (text, 200K context) and `z-ai/glm-4.6v-flash-free`
+(vision, 200K context). ZenMux publishes no rate-limit numbers for them. API access needs a Pay As You Go account
+(prepaid balance; the Free plan is web chat only), and no sign-up credit is offered.
+
+OpenAI-compatible at `https://zenmux.ai/api/v1`; Anthropic at `https://zenmux.ai/api/anthropic`.
+
+**Warning:** the privacy policy lets ZenMux store and train on anonymized user content.
+
+Source: <https://zenmux.ai/z-ai/glm-4.7-flash-free>, <https://zenmux.ai/docs/guide/quickstart.html>,
+<https://zenmux.ai/docs/privacy.html>
+
+*Checked Dec 9, 2026.*
+
 ---
 
 ## License
