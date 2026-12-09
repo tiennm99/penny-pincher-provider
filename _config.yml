@@ -14,6 +14,7 @@ baseurl: /penny-pincher-provider
 # README.md is the site content, pulled into index.md via include_relative.
 # Excluding it stops the raw markdown shipping as a duplicate page.
 exclude:
+  - AGENTS.md
   - CLAUDE.md
   - LICENSE
   - README.md
@@ -21,6 +22,7 @@ exclude:
   - Gemfile.lock
   - wrangler.jsonc
   - _config.cloudflare.yml
+  - .agents/
   - .claude/
   - docs/
   - plans/
