@@ -305,15 +305,15 @@ Source: <https://devpass.llmgateway.io/pricing.md>, <https://llmgateway.io/prici
 
 ### [TokenRouter](https://www.tokenrouter.com/)
 
-Unified AI gateway (155 models listed) exposing OpenAI-, Anthropic- and Gemini-format APIs behind one key.
+Unified AI gateway (169 models listed) exposing OpenAI-, Anthropic- and Gemini-format APIs behind one key.
 
-- **Free model:** `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free` at $0/M input and output.
+- **Free model:** `deepseek/deepseek-v4.1-flash-1017-free` (self-hosted) at $0/M input and output.
 - **Launch promos:** TokenRouter runs short free windows on self-hosted launches (e.g. GLM 5.3 was free for all accounts, no card, until Sep 4, 2026). Watch the [blog](https://www.tokenrouter.com/blog).
 - **API:** OpenAI Chat Completions at `https://api.tokenrouter.com/v1` with a TokenRouter API key.
 
 Source: [TokenRouter models](https://www.tokenrouter.com/models)
 
-*Checked Nov 20, 2026.*
+*Checked Dec 9, 2026.*
 
 ### [OrcaRouter](https://www.orcarouter.ai/)
 
@@ -334,9 +334,9 @@ Offers can change quickly; check the [live offers page](https://www.orcarouter.a
 
 Free models (`:free` suffix): 20 RPM, 50 req/day; 1,000 req/day once you have bought at least $10 in credits (all time). BYOK requests are not gated by the free-model cap.
 
-Current free lineup includes NVIDIA Nemotron 3 Ultra / 3.5 Super VL / 3.5 Lightning / 3 Nano Omni, Google Gemma 4 (26B-A4B, 31B), inclusionAI Ling 3.2 Flash, Baidu ERNIE 5.5 Flash Preview, Recursive Flint, Particle-1, LiquidAI LFM3-1.7B, Dots3-Note Preview, plus the `openrouter/free` auto-router. OpenAI-compatible at `https://openrouter.ai/api/v1`.
+Current free lineup includes NVIDIA Nemotron 3 Ultra / 3.5 Super VL / 3.5 Lightning / 3 Nano Omni, Google Gemma 4 (26B-A4B, 31B), Meta Muse Ember 1.1, Recursive Flint 1.1, ScaleDown Toolcall, Particle-1, LiquidAI LFM3-1.7B, plus the `openrouter/free` auto-router. OpenAI-compatible at `https://openrouter.ai/api/v1`.
 
-*Checked Nov 20, 2026.*
+*Checked Dec 9, 2026.*
 
 ### [NVIDIA NIM](https://build.nvidia.com)
 
@@ -358,17 +358,18 @@ Hand-picked free models that change periodically (each is "free for a limited ti
 | Iceman Free | `iceman-free` | Stealth model; data retained and used to improve it |
 | DeepSeek V4.1 Flash Free | `deepseek-v4.1-flash-free` | Zero-retention provider |
 | Hy4 flash Free | `hy4-flash-free` | Zero-retention provider |
-| LongCat 2.5 Free | `longcat-2.5-free` | 100 req/day; zero retention; hosted in China |
 | MiMo-V2.6-Flash Free | `mimo-v2.6-flash-free` | Feedback-collection period |
 | Flint 40B Free | `flint-40b-free` | Data may be used to improve it; retained 30 days |
-| Beam Free | `beam-free` | Not used for training; retained 30 days; region-restricted |
-| Inkling 2 Small Free | `inkling-2-small-free` | Retained, may be used for training; not available in the EU |
 | Nemotron 3.5 Lightning Free | `nemotron-3.5-lightning-free` | NVIDIA trial endpoint; logged |
 | Nemotron 3.5 Super VL Free | `nemotron-3.5-super-vl-free` | NVIDIA trial endpoint; logged |
+| Muse Ember 1.1 Free | `muse-ember-1.1-free` | Limited time |
+| SubQ Savant 1.4 Free | `subq-savant-1.4-free` | Limited time |
+| Seaglass Alpha Free | `seaglass-alpha-free` | Limited time |
+| Jev 1.13 Free | `jev-1.13-free` | Limited time |
 
 OpenAI-compatible at `https://opencode.ai/inference/openai/v1` (`/chat/completions`, `/responses`); Anthropic-format models use `https://opencode.ai/inference/anthropic/v1/messages`. Model format in opencode: `opencode/<model-id>`.
 
-*Checked Nov 20, 2026.*
+*Checked Dec 9, 2026.*
 
 ### [Google AI Studio](https://aistudio.google.com/)
 
@@ -390,12 +391,12 @@ VS Code + JetBrains coding extension (and CLI) with a built-in OpenAI-compatible
 
 > Referral: subscribe to a monthly Kilo Pass via <https://share.kilo.ai/mzbaajiR> and we each get a **50% Kilo Pass credit bonus** (up to 5 referrals for me).
 
-Free: `:free` models and the `kilo-auto/free` router, 200 req/hour per IP (anonymous or signed in). Current free models include Nemotron 3 Ultra / 3.5 Super VL / 3.5 Lightning / 3 Nano Omni, Ling 3.2 Flash, ERNIE 5.5 Flash Preview, Flint, Beam 1.0, Particle-1, LFM3-1.7B and Dots3-Note Preview.
+Free: `:free` models and the `kilo-auto/free` router, 200 req/hour per IP (anonymous or signed in). Current free models include Nemotron 3 Ultra / 3.5 Super VL / 3.5 Lightning / 3 Nano Omni, Gemma 4 31B, Muse Ember 1.1, Flint 1.1, ScaleDown Toolcall, Particle-1 and LFM3-1.7B.
 BYOK supported with no Kilo markup (5% processing fee on credit purchases). Kilo Pass ($19/$49/$199 per month) adds up to 50% bonus credits.
 
 **Warning:** Auto Free may route to providers that log prompts and use them for training (including NVIDIA trial endpoints).
 
-*Checked Nov 20, 2026.*
+*Checked Dec 9, 2026.*
 
 ### [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/)
 
