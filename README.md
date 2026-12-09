@@ -796,6 +796,84 @@ Source: <https://zenmux.ai/z-ai/glm-4.7-flash-free>, <https://zenmux.ai/docs/gui
 
 *Checked Dec 9, 2026.*
 
+### [Meganova](https://www.meganova.ai/pricing)
+
+Model API from Nebula Nova Inc. (US/Canada) with a per-account free daily quota on selected models. Free registration,
+no credit card; a $1 deposit unlocks Tier 2 and a larger quota.
+
+- **Free model:** `mistralai/Mistral-Small-3.2-24B-Instruct-2506`: 50 messages/day on Tier 1, 300 on Tiers 2–3,
+  1,000 on Tier 4; resets 00:00 UTC. (The pricing page and the docs give different quota totals per tier.)
+- **API:** OpenAI-compatible at `https://api.meganova.ai/v1`.
+
+**Warning:** the privacy policy collects prompts and uses them to improve and develop the service.
+
+Source: <https://www.meganova.ai/pricing>, <https://docs.meganova.ai/free-model-quota>
+
+*Checked Dec 9, 2026.*
+
+### [EmpirioLabs AI](https://empiriolabs.ai/pricing)
+
+Pay-as-you-go model gateway ("$0 to start") with optional plans (Lite $19.90, Pro $49.90, Max $199.90 per month).
+Personal use only.
+
+- **Free models:** GLM 4.7 Flash, GLM 4.6V Flash and GLM 4.5 Flash: free on input, output and cache, and never draw
+  from the weekly allowance. Needs an account, no plan. No rate limits published.
+- **API:** OpenAI-compatible at `https://api.empiriolabs.ai/v1`; Anthropic Messages also supported.
+
+States it does not train on, log, sell or share prompts and outputs. The operating company is not named on the site.
+
+Source: <https://empiriolabs.ai/pricing>, <https://empiriolabs.ai/llms.txt>
+
+*Checked Dec 9, 2026.*
+
+### [cheapllm.shop](https://cheapllm.shop/)
+
+Single-model API from FABLIA SAS (France) with a permanent free tier. Email sign-up, no card.
+
+- **Free model:** `deepseek-v4.1-flash-1017`: **25,000 input and 5,000 output tokens per hour**, one request at a time
+  (a second parallel request gets 429). Paid priority credit is bought by card.
+- **API:** OpenAI-compatible at `https://cheapllm.shop/v1` (`/chat/completions`, `/responses`); Anthropic clients use
+  `https://cheapllm.shop` (`/v1/messages`).
+
+Prompts and answers are not written to disk or used for training; request metadata is kept 13 months. The upstream GPU
+host can change without notice.
+
+Source: <https://cheapllm.shop/docs>, <https://cheapllm.shop/privacy>
+
+*Checked Dec 9, 2026.*
+
+### [Poolside](https://poolside.ai/models)
+
+Poolside, Inc.'s own open-weight Laguna coding models, **free to use for a limited time** (no end date given).
+
+- **Free models:** `poolside/laguna-s-2.1`, `poolside/laguna-xs-2.1`. Create an API key on
+  [Poolside Platform](https://platform.poolside.ai). No rate limits published.
+- **API:** OpenAI-compatible at `https://inference.poolside.ai/v1`.
+
+**Warning:** Poolside may train on your content unless you opt out (Training Opt-Out in user settings).
+
+Source: <https://poolside.ai/models>, <https://docs.poolside.ai/api/overview>, <https://poolside.ai/legal/eula>
+
+*Checked Dec 9, 2026.*
+
+### [InferAll](https://inferall.ai/pricing)
+
+Gateway from Kindly Robotics, Inc. with free open models served through NVIDIA NIM.
+
+- **Free models ($0):** Nemotron 3 Ultra / 3.5 Super VL / 3.5 Lightning / 3.5 Bolt / 3 Nano Omni, Mistral Large 4,
+  Kimi K3.1 Pro, GLM 5.3 Flash, MiniMax M3.1 Flash, Step 5 Preview, Laguna XS 2.1, Inkling 2 Mini / Small.
+- **Limits:** the first 25 calls need no card, then 25 free calls per UTC day; a one-time $5 activation raises the
+  daily cap (over the limit returns HTTP 402). NVIDIA retires NIM models on its own schedule.
+- **API:** OpenAI-compatible at `https://api.inferall.ai/v1`; Anthropic at `https://api.inferall.ai` (`/v1/messages`).
+  Auto-routing may substitute another model; send `X-Inferall-Routing: exact` to prevent it.
+
+**Warning:** the gateway logs request metadata, and not persisting prompt bodies is stated as intent, not yet verified.
+Free models are served through NVIDIA NIM, whose trial terms say use is logged (see NVIDIA NIM above).
+
+Source: <https://inferall.ai/pricing>, <https://inferall.ai/docs/rate-limits>, <https://inferall.ai/security>
+
+*Checked Dec 9, 2026.*
+
 ---
 
 ## License
