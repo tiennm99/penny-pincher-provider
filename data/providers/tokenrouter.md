@@ -11,12 +11,13 @@ free:
     models: [deepseek, nemotron]
     modelId: deepseek/deepseek-v4.1-flash-1214-free
     training: varies
-    catch: No rate limits or end date are published, and the free model ID changes with each DeepSeek snapshot.
+    catch: Concurrency depends on your balance, and the docs do not say what a zero balance gets. The free model ID changes with each DeepSeek snapshot.
 api:
   openai: https://api.tokenrouter.com/v1
 sources:
   - https://www.tokenrouter.com/models
   - https://www.tokenrouter.com/models/deepseek/deepseek-v4.1-flash-1214-free/
+  - https://www.tokenrouter.com/docs/rate-limits-concurrency/
   - https://www.tokenrouter.com/docs/privacy-policy
   - https://www.tokenrouter.com/blog
 checked: 2026-12-23
@@ -32,6 +33,12 @@ Both cost $0 per 1M input and output tokens:
 
 - `deepseek/deepseek-v4.1-flash-1214-free`: self-hosted by TokenRouter. Works on `/v1/chat/completions` and `/v1/responses`.
 - `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`: works on `/v1/chat/completions` only.
+
+### Limits
+
+No request or token quota is published for the free models. For all models, the number of requests you can run at once depends on
+your balance: 5 for a balance above $0 and up to $10, 10 for $10–30, 15 for $30–100, and more above that. The table has no row
+for an empty balance, so it is unclear if the free models work without a top-up.
 
 ### Promos
 

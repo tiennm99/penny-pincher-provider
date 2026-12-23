@@ -25,8 +25,9 @@ checked: 2026-12-23
 ---
 
 The rate limits page says the free tier applies when no payment method is linked. The Plans page describes the same Free plan as
-"Add a payment method and purchase credits to run your first requests". Test a key before you rely on it. The old $5 signup
-credit is no longer advertised.
+"Add a payment method and purchase credits to run your first requests". The rate limits page was last updated on November 25, 2026,
+but a forum user reported in August that a new account needed a payment method, and staff have not answered. Test a key before you
+rely on it. The old $5 signup credit is no longer advertised.
 
 ### Limits per model
 

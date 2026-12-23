@@ -11,12 +11,12 @@ free:
     models: [glm]
     modelId: z-ai/glm-4.7-flash-free
     training: yes
-    catch: The setup guide has you top up ($5 minimum) before making a key. It does not say if free models work without a balance.
+    catch: The setup guide has you top up ($5 minimum) before making a key. Error docs say free models also need a balance that is not negative.
 api:
   openai: https://zenmux.ai/api/v1
   anthropic: https://zenmux.ai/api/anthropic
 sources:
-  - https://zenmux.ai/z-ai/glm-4.7-flash-free
+  - https://zenmux.ai/docs/guide/advanced/error-codes.html
   - https://zenmux.ai/api/v1/models
   - https://zenmux.ai/docs/guide/quickstart.html
   - https://zenmux.ai/docs/guide/pay-as-you-go.html
@@ -43,6 +43,9 @@ price, so treat them as promos: `meta/muse-ember-1.1`, `sapiens-ai/agnes-2.5-fla
 
 The $0 plan is web chat only. For an API key you need Pay As You Go (prepaid balance) or a paid Builder Plan. No sign-up
 credit is offered.
+
+The error docs say every model, "including free tiers", needs a balance that is not negative, and that some models need a
+positive one. They do not say which group the free models are in.
 
 The Builder Plan costs $20 (Starter), $100 (Max) or $200 (Ultra) a month, with 50, 300 or 800 "Flows" per 5 hours plus a weekly
 limit. It is sold in limited batches, for personal use only, and not for production or automated workflows.

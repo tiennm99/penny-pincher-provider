@@ -44,7 +44,7 @@ plans:
         promo:
           price: 9.9
           until: 2027-03-31
-          note: First 2 months only, once per user. Limited slots. Ends 16:00 UTC that day.
+          note: First 2 months only, once per user. Limited slots. Ends 16:00 UTC that day
       - name: Medium
         price: 200
         currency: CNY
@@ -53,7 +53,7 @@ plans:
         promo:
           price: 49.9
           until: 2027-03-31
-          note: First 2 months only, once per user. Limited slots. Ends 16:00 UTC that day.
+          note: First 2 months only, once per user. Limited slots. Ends 16:00 UTC that day
       - name: Large
         price: 500
         currency: CNY

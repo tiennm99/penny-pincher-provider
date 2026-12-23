@@ -44,6 +44,9 @@ The DeepSeek models return a 402 error without prepaid credit, which is bought b
 "deepseek" are routed there too. The docs say `/v1/messages` accepts any model name and routes it there, so in Claude Code
 set the model to `qwen4-35b-a3b` or you get the paid model.
 
+The home page FAQ still describes an hourly allowance and one request at a time for free accounts. The docs and the terms, updated
+December 19, 2026, give the free model no hourly limit, and the docs allow 4 requests at once.
+
 The free model works on `/v1/chat/completions` and `/v1/messages` (Claude Code). `deepseek-v4.1-flash-1017` also works on
 `/v1/responses` (Codex CLI). The terms say free models may be limited or
 withdrawn at any time.

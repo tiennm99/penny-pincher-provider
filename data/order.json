@@ -6,10 +6,10 @@
 	],
 	"free": [
 		"tokenrouter", "orcarouter", "openrouter", "nvidia-nim", "opencode", "google-ai-studio", "kilo-code",
-		"cloudflare-workers-ai", "deepseek", "groq", "google-vertex-ai", "cerebras", "fireworks", "scaleway",
+		"cloudflare-workers-ai", "groq", "google-vertex-ai", "cerebras", "fireworks", "scaleway",
 		"sambanova", "cohere", "vercel-ai-gateway", "requesty", "siliconflow", "modelscope", "sensenova",
-		"amd-token-factory", "iflytek-spark", "aihubmix", "ovhcloud", "llm7", "token-harbor", "aion-labs",
-		"experiential-labs", "tencent-cloud", "alibaba-cloud", "z-ai", "nebius", "gonkarouter", "baidu-qianfan",
+		"amd-token-factory", "iflytek-spark", "aihubmix", "ovhcloud", "token-harbor", "aion-labs",
+		"experiential-labs", "tencent-cloud", "alibaba-cloud", "z-ai", "nebius", "baidu-qianfan",
 		"command-code", "zenmux", "meganova", "empiriolabs", "cheapllm-shop", "poolside", "inferall"
 	]
 }

@@ -11,6 +11,7 @@ free:
     models: [glm, minimax, mimo, qwen, gemma, nemotron, other]
     modelId: coding-glm-5.3-free
     training: varies
+    catch: The terms bar commercial use of the platform without AIHubMix's written consent.
   - name: Free models after a top-up
     kind: ongoing
     quota: 100 requests and 1M tokens a day, 10 requests a minute, shared by all free models
@@ -19,7 +20,7 @@ free:
     models: [glm, minimax, mimo, qwen, gemma, nemotron, other]
     modelId: coding-glm-5.3-free
     training: varies
-    catch: Needs one top-up of $1 or more. Newer GLM models count double, so they allow 50 requests a day.
+    catch: Needs one top-up of $1 or more. The terms bar commercial use without written consent. Newer GLM models allow only 50 requests a day.
 api:
   openai: https://aihubmix.com/v1
   anthropic: https://aihubmix.com
@@ -59,4 +60,5 @@ These allow 50 requests a day and 5 a minute:
 ### Data and terms
 
 AIHubMix says it does not store prompts or responses by default, but each upstream vendor has its own policy and some may train
-on your data. Its terms also ask for written consent before commercial use of the platform.
+on your data. Section 12.2 of its terms says you may not access the platform "for any commercial purpose without our express
+written consent".

@@ -18,6 +18,7 @@ sources:
   - https://build.nvidia.com/models
   - https://developer.nvidia.com/nim
   - https://integrate.api.nvidia.com/v1/models
+  - https://forums.developer.nvidia.com/t/nvidia-nim-faq/300317
   - https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf
 checked: 2026-12-23
 changes:
@@ -26,8 +27,9 @@ changes:
     note: Mistral Large 4, Gemma 4 31B and Muse Glimmer 30B are gone from the free list; Inkling 2 Small and Mini joined
 ---
 
-NVIDIA does not publish a fixed quota. Community reports commonly put it near 40 requests a minute per model, and NVIDIA does
-not raise free limits on request. Older reports say no credit card is needed; the pages read for this entry do not say.
+NVIDIA does not publish a fixed quota. Its FAQ says the rate varies by model and by how many people are using it, and that your
+own limits show in your account menu on build.nvidia.com. Users commonly report 40 requests a minute. A forum moderator says
+there is no official way to get the free limit raised. Older reports say no credit card is needed; the pages read for this entry do not say.
 
 ### Free chat models
 

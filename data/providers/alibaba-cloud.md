@@ -22,7 +22,7 @@ plans:
         promo:
           price: 3
           until: 2026-12-31
-          note: New users who never bought a Personal plan. Ends 16:00 UTC that day.
+          note: New users who never bought a Personal plan. Ends 16:00 UTC that day
       - name: Essential
         price: 10
         currency: USD
@@ -31,7 +31,7 @@ plans:
         promo:
           price: 5
           until: 2026-12-31
-          note: New users who never bought a Personal plan. Ends 16:00 UTC that day.
+          note: New users who never bought a Personal plan. Ends 16:00 UTC that day
       - name: Standard
         price: 18
         currency: USD

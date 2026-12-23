@@ -17,7 +17,7 @@ sources:
   - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/faq.mdx
   - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/costs-and-limits/rate-limits.mdx
   - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/model-capabilities/supported-models.mdx
-  - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/model-capabilities/model-lifecycle.mdx
+  - https://github.com/scaleway/docs-content/blob/main/macros/console/create-account-billing-address.mdx
   - https://github.com/scaleway/docs-content/blob/main/pages/generative-apis/security/data-privacy.mdx
 checked: 2026-12-23
 changes:
@@ -28,10 +28,16 @@ changes:
 
 The product is now called Generative APIs - Serverless. Scaleway is a French company and the service falls under EU data rules.
 
+You can create an account without a card, but Scaleway requires a valid credit card before you can order resources. It places a
+€1 authorization that is returned within 2 days, and it does not accept virtual prepaid cards.
+
 Base limits apply once a valid payment method is registered, and rise after you verify your identity. The docs give no expiry
 date for the free amount. The Batches API has no rate limit and costs 50% less.
 
 By default prompts are not retained. Scaleway may store requests for up to two weeks to investigate errors or misuse.
+
+New corporate accounts (Enterprise, Startup or Consultant) also get a €100 voucher after adding a payment method. A personal
+email address must validate a phone number too. The docs do not say which products it covers.
 
 ### Models
 

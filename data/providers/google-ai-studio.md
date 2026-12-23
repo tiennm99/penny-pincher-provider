@@ -10,7 +10,7 @@ free:
     models: [gemini, gemma]
     modelId: gemini-3.8-flash
     training: yes
-    catch: Limits show only inside AI Studio. Some projects need a phone device check. Top Gemini models are paid only.
+    catch: Chat model limits show only inside AI Studio. Some projects need a phone device check. Top Gemini models are paid only.
 api:
   openai: https://generativelanguage.googleapis.com/v1beta/openai/
 sources:
@@ -31,6 +31,16 @@ changes:
 ---
 
 Limits are per project and depend on your usage tier. The daily request count resets at midnight Pacific time.
+
+### Published free limits
+
+Google publishes free-tier numbers only for some special-purpose models, not for the Flash, Helium, Hydrogen or Gemma chat models:
+
+| Model | Requests/min | Tokens/min | Requests/day |
+|---|---|---|---|
+| Gemini Decision 1 and 2 (classification and scoring) | 200 | 50K | 10,000 |
+| Gemini Transcribe 1 | 30 | 100K | 300 |
+| Gemini Live 1 | 5 | 65K | 20 |
 
 ### Free models
 

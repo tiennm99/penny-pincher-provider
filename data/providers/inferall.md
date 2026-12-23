@@ -57,6 +57,9 @@ Run by Kindly Robotics, Inc.
 A translation model and a calibration model are free too. The pricing page still names Mistral Large 4, but the model list does
 not have it. NVIDIA retires NIM models on its own schedule.
 
+The [model page](https://inferall.ai/models) and the model API list the same 14 free models. If a free model answers with a 402
+before you reach the limit, the site says you may have started a checkout and must finish it first.
+
 ### Setup
 
 - Automatic routing may answer with another model. Send `X-Inferall-Routing: exact` to prevent it.
