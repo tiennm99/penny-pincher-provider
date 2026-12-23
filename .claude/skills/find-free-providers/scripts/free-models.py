@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""List providers with free models on models.dev and mark which are already in README.md.
+"""List providers with free models on models.dev and mark which are already listed in data/providers/.
 
 A model counts as free when its models.dev input and output cost are both 0.
 Deprecated models are skipped unless --include-deprecated is given.
 
 Usage:
   python3 -I free-models.py [--providers id1,id2] [--new-only] [--include-deprecated]
-                            [--min-free N] [--file api.json] [--readme README.md] [--json]
+                            [--min-free N] [--file api.json] [--data data/providers] [--json]
 """
 import argparse
 import json
@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 
 API_URL = "https://models.dev/api.json"
-DEFAULT_README = pathlib.Path(__file__).resolve().parents[4] / "README.md"
+DEFAULT_DATA = pathlib.Path(__file__).resolve().parents[4] / "data" / "providers"
 
 
 def load_catalog(path):
@@ -42,34 +42,33 @@ def host_of(url):
     return ".".join(parts[-2:]) if len(parts) >= 2 else host
 
 
-def readme_hits(provider_id, provider, readme):
-    """Return the strings that tie this provider to an existing README entry."""
+def listed_hits(provider_id, provider, files):
+    """Return the ids of data files that already cover this provider."""
+    hosts = {host_of(provider.get("api")), host_of(provider.get("doc"))}
+    hosts -= {"", "github.com", "githubusercontent.com"}
+    name = (provider.get("name") or "").strip().lower()
     hits = []
-    text = readme.lower()
-    for host in {host_of(provider.get("api")), host_of(provider.get("doc"))}:
-        if host and host not in {"github.com", "githubusercontent.com"} and host in text:
-            hits.append(host)
-    name = (provider.get("name") or "").strip()
-    if name and re.search(r"^#{3,4} .*" + re.escape(name.lower()), text, re.M):
-        hits.append(name)
-    if re.search(r"^#{3,4} .*\b" + re.escape(provider_id.lower()) + r"\b", text, re.M):
-        hits.append(provider_id)
-    return sorted(set(hits))
+    for file_id, text in files.items():
+        listed = re.search(r"^name: (.*)$", text, re.M)
+        listed = listed.group(1).strip("\"' ") if listed else ""
+        if file_id == provider_id.lower() or (name and name in listed) or any(h in text for h in hosts):
+            hits.append(file_id)
+    return sorted(hits)
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--providers", help="comma-separated models.dev provider ids to check (default: all)")
-    ap.add_argument("--new-only", action="store_true", help="hide providers already in README.md")
+    ap.add_argument("--new-only", action="store_true", help="hide providers already listed")
     ap.add_argument("--include-deprecated", action="store_true", help="count deprecated models too")
     ap.add_argument("--min-free", type=int, default=1, help="minimum free models to list a provider")
     ap.add_argument("--file", help="read a saved api.json instead of downloading it")
-    ap.add_argument("--readme", default=str(DEFAULT_README), help="README.md to compare against")
+    ap.add_argument("--data", default=str(DEFAULT_DATA), help="folder of provider files to compare against")
     ap.add_argument("--json", action="store_true", help="print JSON instead of text")
     args = ap.parse_args()
 
     catalog = load_catalog(args.file)
-    readme = pathlib.Path(args.readme).read_text(encoding="utf-8")
+    files = {p.stem: p.read_text(encoding="utf-8").lower() for p in pathlib.Path(args.data).glob("*.md")}
     wanted = {p.strip() for p in args.providers.split(",")} if args.providers else None
 
     rows = []
@@ -84,7 +83,7 @@ def main():
         ]
         if len(free) < args.min_free and not wanted:
             continue
-        hits = readme_hits(pid, prov, readme)
+        hits = listed_hits(pid, prov, files)
         if args.new_only and hits:
             continue
         rows.append({
@@ -94,7 +93,7 @@ def main():
             "doc": prov.get("doc") or "",
             "total_models": len(models),
             "free_models": free,
-            "in_readme": hits,
+            "listed_in": hits,
         })
 
     if wanted:
@@ -107,7 +106,7 @@ def main():
         return
 
     for r in rows:
-        status = "LISTED (" + ", ".join(r["in_readme"]) + ")" if r["in_readme"] else "NEW"
+        status = "LISTED (" + ", ".join(r["listed_in"]) + ")" if r["listed_in"] else "NEW"
         print(f"== {r['provider']} | {r['name']} | free {len(r['free_models'])}/{r['total_models']} | {status}")
         print(f"   api: {r['api'] or '-'}   doc: {r['doc'] or '-'}")
         for m in r["free_models"]:

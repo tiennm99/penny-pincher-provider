@@ -1,49 +1,57 @@
-name: Deploy to GitHub Pages
+name: Check and deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 # Let a running deploy finish rather than cancelling it mid-publish.
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/setup-node@v7
         with:
-          ruby-version: '3.4'
-          bundler-cache: true
+          node-version-file: .nvmrc
+          cache: npm
 
-      # Uses _config.yml only, which carries the tiennm99.github.io/penny-pincher-provider
-      # url and baseurl. actions/configure-pages is deliberately not used — it would
-      # overwrite that baseurl with its own guess.
-      - name: Build site
-        run: bundle exec jekyll build
+      - run: npm ci
+      - run: npm run data:check
+      - run: npm run readme:check
+      - run: npm run lint
+      - run: npm run check
+      - run: npm test
+
+      # GitHub Pages serves this repo under a subpath; Cloudflare Pages uses the root.
+      - run: npm run build
         env:
-          JEKYLL_ENV: production
+          BASE_PATH: /penny-pincher-provider
 
-      - uses: actions/upload-pages-artifact@v3
+      - if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: _site
+          path: build
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

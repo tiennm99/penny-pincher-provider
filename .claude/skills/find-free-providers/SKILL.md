@@ -1,6 +1,6 @@
 ---
 name: find-free-providers
-description: Find LLM API providers that offer free models, using models.dev as the lead list, validate each one against the provider's own model list and pricing/docs pages, and suggest which to add to (or refresh in) README.md. Use when asked to find new free providers, check whether a named provider has free models, check models.dev, or re-check the free models of providers already listed.
+description: Find LLM API providers that offer free models, using models.dev as the lead list, validate each one against the provider's own model list and pricing/docs pages, and suggest which to add to (or refresh in) data/providers/. Use when asked to find new free providers, check whether a named provider has free models, check models.dev, or re-check the free models of providers already listed.
 ---
 
 # Find free providers
@@ -21,15 +21,14 @@ python3 -I .claude/skills/find-free-providers/scripts/free-models.py --help
 - New leads only: `--new-only --min-free 2`.
 - `--json` for machine-readable output; `--include-deprecated` to see ended promos.
 
-A provider shows `LISTED (...)` when its name, id or domain already appears in
-README.md; check the match is the same product (an `opencode.ai` hit may be
+A provider shows `LISTED (...)` with the data files that already mention its name, id
+or domain; check the match is the same product (an `opencode.ai` hit may be
 Console, not Go). `NEW` means no match.
 
 Drop obvious noise before validating:
 - `$0` entries that are really plan-included models (`*-coding-plan`,
   `*-token-plan` providers) or routers that bill the routed model
-  (`openrouter/auto`); a coding plan belongs in "Providers with Coding Plans",
-  not Free Providers.
+  (`openrouter/auto`); a coding plan goes under `plans`, not `free`.
 - Models with no price filled in rather than a real `$0` price.
 
 ## 2. Validate each candidate on the provider's own sources
@@ -58,17 +57,20 @@ page text.
 
 Show the user one table: provider, verdict (add / refresh / skip), free models
 and limits, access rule, caveats, and source links. Give a one-line reason for
-every skip. Do not edit README.md until the user picks what to add.
+every skip. Do not edit any data file until the user picks what to add.
 
 ## 4. Add the approved entries
 
-Follow `CLAUDE.md` ("Adding New Providers"):
+Follow `docs/contributing.md`: one file per provider in `data/providers/`.
 
-- `### [Name](homepage)` heading, a one-line description, then free models
-  (a table when there are several, with limits and end dates), the API base URL,
-  access rules, a `**Warning:**` line for data or training caveats, `Source:`
-  links, and `*Checked MMM DD, YYYY.*`.
-- Free providers go at the end of "Free Providers" unless the user gives an order.
-- Add a referral only when the user supplies it, as a `> Referral:` blockquote.
-- Leave existing blockquotes unchanged unless refreshing from the source.
+- Copy the shape of `data/providers/groq.md`; put limit tables, end dates per
+  model and setup tips in the notes.
+- When a re-check changes a price, quota, access rule or free offer, show the user
+  the old value, the new value, a short quote and its URL, and add a `changes` entry.
+- Set `checked` only when the official pages were really read that day.
+- Add a referral only when the user supplies it, in `referral.url`.
+- Add the id to `data/order.json` only when the user gives it a place.
+- Run `npm run readme` and `npm run verify`.
 - Commit and push only when the user asks.
+
+To choose what to re-check, start from `npm run data:stale`.

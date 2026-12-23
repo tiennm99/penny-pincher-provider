@@ -1,0 +1,15 @@
+{
+	"plans": [
+		"command-code", "nanogpt", "alibaba-cloud", "z-ai", "minimax", "kimi", "opencode", "synthetic",
+		"byteplus", "volcengine", "atlas-cloud", "xiaomi-mimo", "github-copilot", "stepfun", "tencent-cloud",
+		"llm-gateway", "kiro"
+	],
+	"free": [
+		"tokenrouter", "orcarouter", "openrouter", "nvidia-nim", "opencode", "google-ai-studio", "kilo-code",
+		"cloudflare-workers-ai", "deepseek", "groq", "google-vertex-ai", "cerebras", "fireworks", "scaleway",
+		"sambanova", "cohere", "vercel-ai-gateway", "requesty", "siliconflow", "modelscope", "sensenova",
+		"amd-token-factory", "iflytek-spark", "aihubmix", "ovhcloud", "llm7", "token-harbor", "aion-labs",
+		"experiential-labs", "tencent-cloud", "alibaba-cloud", "z-ai", "nebius", "gonkarouter", "baidu-qianfan",
+		"command-code", "zenmux", "meganova", "empiriolabs", "cheapllm-shop", "poolside", "inferall"
+	]
+}
