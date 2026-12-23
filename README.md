@@ -33,6 +33,39 @@ native on macOS, Windows, and Linux.
 Monthly subscriptions with a request, credit, or allowance quota instead of pure pay-per-token billing,
 compatible with Claude Code, Cursor, Cline, and similar tools.
 
+### [Command Code](https://commandcode.ai/pricing)
+
+Coding agent (CLI, desktop app, VS Code) with credit-based plans metered at model API rates. Prices exclude a processing fee.
+
+| Plan | Price/month | Credits/month | 5-hour / weekly limit | Provider API |
+|---|---|---|---|---|
+| Go | **$1** | up to $10 | $3 / $6 | No, Command Code only |
+| GOAT | **$10** | up to $100 | up to $20 / $50 | Yes |
+| Pro | **$20** | up to $110 | up to $22 / $55 | Yes |
+| Max 10× | **$100** | $150 | $45 / $90 | Yes |
+| Max 20× | **$200** | $300 | $90 / $180 | Yes |
+
+On Go, GOAT and Pro, "up to" matters: each model has its own allowance drawn from one shared pool. GOAT gives the full $100
+on DeepSeek V4.1 Flash, GLM-5.3 Flash and Ling 3.1 Flash, $60 on GLM-5.3 and Kimi K3.1 Pro, $15–20 on most others and $10 on
+Claude Sonnet.
+Go may show ads. Top-up credits never expire and skip the 5-hour and weekly limits.
+
+Models: Go has open models plus a few closed ones (GPT-6 Luna, Grok 4.5, Qwen 4 Max); GOAT adds GLM-5.4, Step 5, Claude
+Sonnet 5.6 / Haiku 5.5, Gemini 3.8 Flash and Grok 4.7; Pro adds more Claude, GPT and Gemini; Claude Opus and Fable need Max.
+
+**MOAT** ($10/month or $60/year) is a separate membership, not a quota: up to 70% off list price on requests paid with
+credits (GLM-5.3 Flash −70%, DeepSeek V4.1 Flash and GLM-5.3 −60%, Kimi K3.1 Pro −50%), with no usage windows.
+
+Endpoints: OpenAI `https://api.commandcode.ai/provider/v1` (`/chat/completions`, `/responses`), Anthropic `/messages` (Claude
+and a few open models). From Dec 23, 2026 23:59 UTC, GOAT, Pro and Max API requests must carry a session ID; Claude Code,
+Codex, OpenCode, Kilo Code, Crush and Goose already send one. Free models are listed under
+[Free Providers](#command-code--provider-api).
+
+Source: <https://commandcode.ai/pricing>, <https://commandcode.ai/docs/resources/pricing-limits>,
+<https://commandcode.ai/docs/plans/goat>, <https://commandcode.ai/docs/moat>
+
+*Checked Dec 23, 2026.*
+
 ### [NanoGPT](https://nano-gpt.com/pricing)
 
 Pay-as-you-go gateway for every major model (no markup over list prices), plus an optional **Pro subscription:
@@ -40,16 +73,18 @@ $12/month — 60 million included input tokens per week** on subscription models
 is free, cached input counts in full), **100 images/day** on 4 image models, and 5% off eligible paid text models.
 Resets every Monday 00:00 UTC; closed models (Claude, GPT, Gemini, Grok), video, and voice are billed from balance.
 
-Subscription models include GLM-5.3 / 5.3-Flash, Kimi K2.6 / K2.7 Code, MiniMax M3 / M3.1 Flash, DeepSeek V4.1 Flash /
-V4 Pro, MiMo-V2.6-Pro / -Flash, Qwen3.8-27B / Flash, Nemotron 3 Ultra. OpenAI-compatible at
-`https://api.nano-gpt.com/api/v1` (also `/messages` and `/responses`); use `https://api.nano-gpt.com/api/subscription/v1`
-to keep requests on the subscription only. Pay-as-you-go deposits start at $1 (card).
+Subscription models include GLM-5.4 / 5.3 / 5.3-Flash, MiniMax M4 / M3.1 Flash, Kimi K2.6 / K2.7 Code, DeepSeek V4.1 Flash /
+V4 Pro, MiMo-V2.6-Pro / -Flash, Qwen3.8-27B / Flash, Tencent Hy4 / Hy4 Flash, Nemotron 3 Ultra. **20 models use the allowance
+at 2×**, including GLM-5 to 5.2 and 5.4, MiniMax M4, Kimi K2.7 Code, DeepSeek V4 Pro and Hy4; GLM-5.3 and DeepSeek V4.1 Flash
+count once. OpenAI-compatible at `https://api.nano-gpt.com/api/v1` (also `/messages` and `/responses`); use
+`https://api.nano-gpt.com/api/subscription/v1` to keep requests on the subscription only. Pay-as-you-go deposits start at $1
+for the first card payment (then $5) or $0.10 in crypto.
 
 > Referral: <https://nano-gpt.com/r/KRRRwQj4> (code: `KRRRwQj4`) — **5% off** eligible usage.
 
 Source: <https://nano-gpt.com/pricing>, <https://docs.nano-gpt.com/api-reference/endpoint/subscription-usage>
 
-*Checked Nov 20, 2026.*
+*Checked Dec 23, 2026.*
 
 ### Alibaba Cloud Model Studio
 
@@ -58,12 +93,13 @@ Source: <https://nano-gpt.com/pricing>, <https://docs.nano-gpt.com/api-reference
 
 #### [Token Plan](https://www.alibabacloud.com/help/en/model-studio/token-plan-overview)
 
-Credit-based subscription (Singapore region only), monthly quota, no weekly cap. Tools: Claude Code, Cursor, Codex,
-Qwen Code, Qoder, OpenClaw, Hermes Agent, TRAE, DeepSeek Harness.
+Credit-based subscription (Singapore region only), monthly quota, no weekly cap. Interactive use in AI tools only, no scripts
+or app backends; Personal plans cannot be refunded. Tools: Claude Code, Codex, Qwen Code, Qoder, Grok Build, OpenClaw,
+Hermes Agent, TRAE, DeepSeek Harness, WorkBuddy, and others that take a custom OpenAI or Anthropic base URL.
 
 **Personal Edition** (quotas raised Nov 9, 2026):
-- Lite: **$6/month** — 20,000 Credits (new-user price **$3** for accounts that never bought a Personal plan, until Nov 30, 2026 UTC+8)
-- Essential: **$10/month** — 45,000 Credits (new-user price **$5** for accounts that never bought a Personal plan, until Nov 30, 2026 UTC+8)
+- Lite: **$6/month** — 20,000 Credits (new-user price **$3** for accounts that never bought a Personal plan, until Dec 31, 2026 UTC+8)
+- Essential: **$10/month** — 45,000 Credits (new-user price **$5** for accounts that never bought a Personal plan, until Dec 31, 2026 UTC+8)
 - Standard: **$18/month** — 80,000 Credits
 - Pro: **$43/month** — 200,000 Credits
 - Extra bundle: $15 — 20,000 Credits (up to 5, needs an active plan)
@@ -74,11 +110,18 @@ Qwen Code, Qoder, OpenClaw, Hermes Agent, TRAE, DeepSeek Harness.
 - Premium: **$180/seat/month** — 250,000 Credits
 - Shared quota pack: **$700** — 625,000 Credits
 
-Models (Personal): auto, qwen4-max, qwen3.8-max, qwen3.8-flash, qwen3.7-max, qwen3.7-plus, qwen3.6-flash,
-deepseek-v4.1-flash, deepseek-v4-pro, glm-5.3, glm-5.2, plus image (qwen-image-3.0-pro, wan2.7-image/-pro), audio, and
-video (wan3.0-video, HappyHorse 1.1). Team Edition adds qwen3.6-plus, kimi-k2.7-code/k2.6/k2.5, glm-5.1/5, MiniMax-M2.5.
+Models (Personal): auto, qwen4-max, qwen4-35b-a3b, qwen3.8-max, qwen3.8-flash, qwen3.7-max, qwen3.7-plus, qwen3.6-flash,
+deepseek-v4.1-flash, deepseek-v4-pro, glm-5.4, glm-5.3, glm-5.2, plus image (qwen-image-3.0-pro, wan2.7-image/-pro), audio, and
+video (wan3.0-video, HappyHorse 1.1, HappyWan). Team Edition adds qwen3.6-plus, kimi-k3.1-pro/k2.7-code/k2.6/k2.5, glm-5.1/5,
+MiniMax-M2.5.
 
-#### [Coding Plan](https://www.alibabacloud.com/help/en/model-studio/coding-plan)
+Discounts: DeepSeek models cost 50% fewer Credits off-peak (outside Mon–Fri 09:00–12:00 and 14:00–18:00 UTC+8). Personal
+Edition also takes 60% off qwen3.8-max and qwen3.8-flash from 22:00 to 08:00 UTC+8.
+
+Source: <https://www.alibabacloud.com/help/en/model-studio/token-plan-personal-overview>,
+<https://www.alibabacloud.com/help/en/model-studio/token-plan-team-overview>
+
+#### [Coding Plan (legacy)](https://www.alibabacloud.com/help/en/model-studio/coding-plan)
 
 Pro plan: **$50/month** — 6,000 req/5-hour, 45,000 req/week, 90,000 req/month.
 
@@ -88,9 +131,9 @@ Tools: Claude Code, Cursor, Cline, Codex, OpenCode, Qwen Code, Qoder, Kilo CLI, 
 Lite closed to new subscribers (Mar 20, 2026) and to renewals/upgrades (Apr 13, 2026).
 
 **Note:** limited slots, restocked daily at 00:00 UTC+8 (first come, first served). As of Jun 5, 2026 it was effectively
-unbuyable (purchase not re-tested Nov 2026).
+unbuyable (purchase not re-tested since).
 
-*Checked Nov 20, 2026.*
+*Checked Dec 23, 2026.*
 
 ### [Z.ai](https://z.ai/subscribe)
 
@@ -773,28 +816,25 @@ Source: <https://cloud.baidu.cn/doc/qianfan/s/Imi2rpirg>
 
 Coding-agent CLI whose Provider API serves open and closed models through OpenAI- and Anthropic-compatible endpoints,
 pay as you go with no markup. No plan is needed, but an account must hold **at least $1 of credits** to start a session.
+Paid plans are under [Coding Plans](#command-code).
 
 Free `:free` models (requests cost no credits, limits per account per day, reset 00:00 UTC):
 
 | Model ID | Daily limit | Free until |
 |---|---|---|
 | `stealth/glyph-cluster:free` | 1,000 req | Stealth preview lasts |
-| `stealth/tinsel-alpha:free` | No limit | Stealth preview lasts |
-| `stealth/crux-alpha:free` | 400 req | Stealth preview lasts |
+| `stealth/crux-alpha:free` | 1,000 req | Jan 5, 2027 00:00 UTC |
 | `recursive/flint-v1.1:free` | 1,000 req | Free tier lasts |
 | `reflection/beam-contributor:free` | 1,000 req | Free tier lasts |
-| `subquadratic/subq-savant-1.4:free` | 2,000 req | Dec 13, 2026 00:00 UTC |
-| `meta/muse-ember-1.1:free` | 1,000 req | Dec 15, 2026 |
 
 OpenAI-compatible at `https://api.commandcode.ai/provider/v1` (`/chat/completions`, `/responses`; `/messages` for
-Anthropic format). Plans: Go $1/month, GOAT $10, Pro $20, Max $100 / $200.
+Anthropic format). The $1 Go plan has no Provider API access.
 
-**Warning:** the stealth models, Flint and Beam may keep prompts and outputs and train on them (they refuse to run with
-`CMD_ZDR=1`); SubQ Savant and Muse Ember run with zero data retention.
+**Warning:** all four may keep prompts and outputs and train on them (they refuse to run with `CMD_ZDR=1`).
 
 Source: <https://commandcode.ai/docs/provider>, <https://commandcode.ai/docs/resources/pricing-limits>
 
-*Checked Dec 9, 2026.*
+*Checked Dec 23, 2026.*
 
 ### [ZenMux](https://zenmux.ai/models)
 
