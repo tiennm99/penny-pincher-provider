@@ -9,14 +9,15 @@
  * One thing a visitor can pick: a free offer, or a single tier of a plan. Filters and
  * compare work on offers, so facts from two offers of one provider never mix.
  * @typedef {object} Offer
- * @property {string} key stable within a data revision: `f0`, or `p0-1` for plan 0 tier 1
+ * @property {string} key built from the offer's name, so shared compare links survive reordering
  * @property {'free' | 'plans'} view
  * @property {string} label
+ * @property {string} [plan] name of the plan a tier belongs to
  * @property {string} url page about this offer, without a referral code
  * @property {'open' | 'limited' | 'ended'} status
  * @property {string} quota
  * @property {string} [limits]
- * @property {keyof typeof import('#lib/data/schema.js').ACCESS} access
+ * @property {keyof typeof import('#lib/data/labels.js').ACCESS} access
  * @property {FreeOffer['models']} models
  * @property {Plan['tools']} tools
  * @property {{openai?: string | true, anthropic?: string | true}} api
@@ -41,6 +42,14 @@
  */
 export const notOver = (until, today) => !until || until >= today;
 
+/** @param {string} s */
+const slug = (s) =>
+	s
+		.toLowerCase()
+		.replaceAll('+', ' plus')
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '');
+
 /**
  * Flatten a provider into its offers, free ones first.
  * @param {Provider} provider
@@ -49,8 +58,8 @@ export const notOver = (until, today) => !until || until >= today;
  */
 export function offersOf(provider, today) {
 	/** @type {Offer[]} */
-	const free = provider.free.map((f, i) => ({
-		key: `f${i}`,
+	const free = provider.free.map((f) => ({
+		key: f.name ? `free-${slug(f.name)}` : 'free',
 		view: 'free',
 		label: f.name ?? 'Free offer',
 		url: f.url ?? provider.url,
@@ -72,13 +81,17 @@ export function offersOf(provider, today) {
 		unofficial: f.unofficial,
 		modelId: f.modelId
 	}));
-	const paid = provider.plans.flatMap((plan, i) =>
-		plan.tiers.map((tier, j) => {
+	const paid = provider.plans.flatMap((plan) =>
+		plan.tiers.map((tier) => {
+			// "Pro" of "NanoGPT Pro" is one name, not two.
+			const label =
+				plan.name === provider.name ? tier.name : plan.name.endsWith(tier.name) ? plan.name : `${plan.name}: ${tier.name}`;
 			const access = tier.access ?? plan.access;
 			return /** @type {Offer} */ ({
-				key: `p${i}-${j}`,
+				key: slug(label),
+				plan: plan.name,
 				view: 'plans',
-				label: plan.name === provider.name ? tier.name : `${plan.name}: ${tier.name}`,
+				label,
 				url: plan.url ?? provider.url,
 				status: plan.status,
 				quota: tier.quota,

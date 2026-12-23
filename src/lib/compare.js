@@ -1,4 +1,4 @@
-import { ACCESS, FAMILIES, FREE_KINDS, REQUIRES, TOOLS, TRAINING } from '#lib/data/schema.js';
+import { ACCESS, FAMILIES, FREE_KINDS, REQUIRES, TOOLS, TRAINING } from '#lib/data/labels.js';
 import { formatDate, formatPrice, offersOf, quotaText } from '#lib/offers.js';
 
 export const MAX_COMPARE = 4;
@@ -11,26 +11,35 @@ export const MAX_COMPARE = 4;
  */
 
 /**
- * Parse `groq.f0,nanogpt.p0-0` into columns. Unknown providers are skipped; an unknown
- * or missing offer falls back to the provider's first offer that has not ended.
+ * Parse `groq.free,z-ai.glm-coding-plan-lite` into columns. A bare id picks an offer
+ * of the same kind (free or paid) as the first column. An offer that no longer exists falls back to the same provider and is
+ * reported in `missing`, as is an unknown provider, so the page can say so.
  * @param {string} value
  * @param {Provider[]} providers
  * @param {string} today
- * @returns {Column[]}
+ * @returns {{columns: Column[], missing: number}}
  */
 export function parseCompare(value, providers, today) {
 	/** @type {Column[]} */
 	const columns = [];
-	for (const token of value.split(',')) {
+	let missing = 0;
+	for (const token of value.split(',').filter(Boolean)) {
 		const [id, key] = token.split('.');
 		const provider = providers.find((p) => p.id === id);
-		if (!provider || columns.some((c) => c.provider.id === id) || columns.length === MAX_COMPARE) continue;
+		if (!provider) {
+			missing++;
+			continue;
+		}
+		if (columns.some((c) => c.provider.id === id) || columns.length === MAX_COMPARE) continue;
 		const offers = offersOf(provider, today);
-		const offer =
-			offers.find((o) => o.key === key) ?? offers.find((o) => o.status !== 'ended') ?? offers[0];
-		columns.push({ provider, offer });
+		const exact = offers.find((o) => o.key === key);
+		if (key && !exact) missing++;
+		const wanted = key === 'free' || key?.startsWith('free-') ? 'free' : 'plans';
+		const view = key ? wanted : (columns[0]?.offer.view ?? 'free');
+		const live = offers.filter((o) => o.status !== 'ended');
+		columns.push({ provider, offer: exact ?? live.find((o) => o.view === view) ?? live[0] ?? offers[0] });
 	}
-	return columns;
+	return { columns, missing };
 }
 
 /** @param {{id: string, key: string}[]} picks */

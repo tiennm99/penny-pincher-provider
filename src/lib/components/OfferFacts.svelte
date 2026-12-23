@@ -1,5 +1,5 @@
 <script>
-	import { REQUIRES } from '#lib/data/schema.js';
+	import { REQUIRES } from '#lib/data/labels.js';
 	import { formatDate, formatPrice, quotaText } from '#lib/offers.js';
 	import PriceTag from './PriceTag.svelte';
 

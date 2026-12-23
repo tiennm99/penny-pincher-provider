@@ -3,6 +3,7 @@
 	import './layout.css';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { changesHref, compareHref } from '#lib/links.js';
 	import { SITE } from '#lib/site.js';
 	import favicon from '#lib/assets/favicon.svg';
 
@@ -10,8 +11,8 @@
 	let { children } = $props();
 	const links = [
 		{ href: resolve('/'), label: 'Find' },
-		{ href: resolve('/compare'), label: 'Compare' },
-		{ href: resolve('/changes'), label: 'What changed' }
+		{ href: compareHref(), label: 'Compare' },
+		{ href: changesHref(), label: 'What changed' }
 	];
 </script>
 
@@ -41,7 +42,7 @@
 			{#each links as { href, label } (href)}
 				<a
 					{href}
-					aria-current={page.url.pathname.replace(/\/$/, '') === href.replace(/\/$/, '') ? 'page' : undefined}
+					aria-current={page.url.pathname === href ? 'page' : undefined}
 					class="flex min-h-11 items-center px-2 text-ink-2 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-ink"
 					>{label}</a
 				>

@@ -3,6 +3,17 @@ name: Command Code
 url: https://commandcode.ai/pricing
 summary: Coding agent (CLI, desktop, VS Code) with credit plans, plus an API for open and closed models
 plans:
+  - name: Go
+    access: own-app
+    models: [deepseek, glm, kimi, qwen, minimax, gpt, grok, mimo, hunyuan, step, mistral, nemotron, other]
+    training: varies
+    catch: Works only inside Command Code, may show ads, and has no Claude or Gemini. Price excludes a processing fee.
+    tiers:
+      - name: Go
+        price: 1
+        currency: USD
+        quota: Up to $10 of model usage
+        limits: $3 per 5 hours, $6 per week
   - name: Command Code
     access: any
     tools: [claude-code, codex, opencode]
@@ -10,12 +21,6 @@ plans:
     training: varies
     catch: Prices exclude a processing fee, and "up to" credits depend on the model. Claude Opus and Fable need Max.
     tiers:
-      - name: Go
-        price: 1
-        currency: USD
-        quota: Up to $10 of model usage
-        limits: $3 per 5 hours, $6 per week
-        access: own-app
       - name: GOAT
         price: 10
         currency: USD

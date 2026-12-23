@@ -1,7 +1,19 @@
 <script>
-	import { resolve } from '$app/paths';
-	import { ACCESS, FAMILIES, FREE_KINDS, TOOLS, TRAINING } from '#lib/data/schema.js';
-	import { DEFAULTS, QUICK_PICKS, SORTS, activeCount, findRows, fromParams, hiddenByUnknownCard, toParams } from '#lib/finder.js';
+	import { tick } from 'svelte';
+	import { ACCESS, FAMILIES, FREE_KINDS, TOOLS, TRAINING } from '#lib/data/labels.js';
+	import {
+		DEFAULTS,
+		PRICE_CAPS,
+		QUICK_PICKS,
+		SORTS,
+		activeCount,
+		findRows,
+		fromParams,
+		hiddenByUnknownCard,
+		noteMentions,
+		toParams
+	} from '#lib/finder.js';
+	import { compareHref, lastView, providerHref } from '#lib/links.js';
 	import { formatDate, freshness, todayUtc, visitRel, visitUrl } from '#lib/offers.js';
 	import { MAX_COMPARE, compareParam, parseCompare } from '#lib/compare.js';
 	import { syncQuery } from '#lib/url-state.svelte.js';
@@ -19,6 +31,7 @@
 
 	const rows = $derived(findRows(data.providers, f, today));
 	const unsure = $derived(hiddenByUnknownCard(data.providers, f, today));
+	const mentions = $derived(noteMentions(data.providers, f, today));
 	const active = $derived(activeCount(f));
 	const counts = $derived({
 		free: findRows(data.providers, { ...DEFAULTS, view: 'free' }, today).length,
@@ -33,13 +46,24 @@
 	);
 	const currentParams = $derived(toParams({ ...f, q: '' }).toString());
 
-	const picked = $derived(parseCompare(compareParam(picks), data.providers, today));
+	const picked = $derived(parseCompare(compareParam(picks), data.providers, today).columns);
+	const full = $derived(picks.length >= MAX_COMPARE);
+	let status = $state('');
+	/** @type {HTMLElement | undefined} */
+	let resultCount = $state();
+	let barHeight = $state(0);
+
+	// Keep focused controls clear of the sticky compare bar.
+	$effect(() => {
+		document.documentElement.style.scrollPaddingBottom = picks.length ? `${barHeight + 16}px` : '';
+		return () => (document.documentElement.style.scrollPaddingBottom = '');
+	});
 
 	syncQuery(
 		(params) => {
 			clientToday = todayUtc();
 			f = fromParams(params);
-			picks = parseCompare(params.get('pick') ?? '', data.providers, clientToday).map((c) => ({
+			picks = parseCompare(params.get('pick') ?? '', data.providers, clientToday).columns.map((c) => ({
 				id: c.provider.id,
 				key: c.offer.key
 			}));
@@ -47,7 +71,7 @@
 		() => {
 			const params = toParams(f);
 			if (picks.length) params.set('pick', compareParam(picks));
-			return params.toString();
+			return (lastView.query = params.toString());
 		}
 	);
 
@@ -57,13 +81,47 @@
 		f = { ...DEFAULTS, view, q: f.q, models: f.models, access: f.access, api: f.api, training: f.training, noCn: f.noCn };
 	}
 
-	/** @param {import('#lib/finder.js').Row} row */
-	function togglePick(row) {
-		const id = row.provider.id;
-		picks = picks.some((p) => p.id === id)
-			? picks.filter((p) => p.id !== id)
-			: [...picks, { id, key: row.offer.key }];
+	/**
+	 * @param {string} id
+	 * @param {string} key
+	 */
+	const isPicked = (id, key) => picks.some((p) => p.id === id && p.key === key);
+
+	/**
+	 * @param {import('#lib/finder.js').Row} row
+	 * @param {HTMLInputElement} box
+	 */
+	function togglePick({ provider: { id }, offer: { key } }, box) {
+		const others = picks.filter((p) => p.id !== id);
+		if (isPicked(id, key)) picks = others;
+		else if (others.length >= MAX_COMPARE) {
+			box.checked = false;
+			status = `You can compare ${MAX_COMPARE} at most. Remove one to add another.`;
+			return;
+		} else picks = [...others, { id, key }];
+		status = `${picks.length} of ${MAX_COMPARE} picked for comparison`;
 	}
+
+	/** @param {string} id */
+	async function removePick(id) {
+		const at = picks.findIndex((p) => p.id === id);
+		picks = picks.filter((p) => p.id !== id);
+		status = `${picks.length} of ${MAX_COMPARE} picked for comparison`;
+		await tick();
+		const next = /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('[data-pick]'));
+		(next[Math.min(at, next.length - 1)] ?? resultCount)?.focus();
+	}
+
+	/**
+	 * Change filters from a control that may vanish, and move focus to the new count.
+	 * @param {Partial<import('#lib/finder.js').Filters>} change
+	 */
+	async function refilter(change) {
+		f = { ...f, ...change };
+		await tick();
+		resultCount?.focus();
+	}
+	const clearFilters = () => refilter({ ...DEFAULTS, view: f.view });
 
 	/** @param {string[]} values */
 	const familyList = (values) =>
@@ -90,7 +148,7 @@
 		{data.providers.length} providers, checked against their own pages. Last update {formatDate(latest)}.
 	</p>
 
-	<div class="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Quick picks">
+	<div class="relative -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 py-1 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Quick picks">
 		{#each quick as q (q.id)}
 			<button
 				type="button"
@@ -126,7 +184,7 @@
 	<div class="mt-4 grid grid-cols-[1fr_auto] gap-2 md:grid-cols-[1fr_14rem]">
 		<label class="block">
 			<span class="sr-only">Search providers, models and notes</span>
-			<input type="search" bind:value={f.q} placeholder="Search a provider or model, e.g. kimi" class={selectClass} />
+			<input type="search" bind:value={f.q} placeholder="Search a provider or model, e.g. kimi" class="{selectClass} placeholder:text-ink-2" />
 		</label>
 		<button
 			type="button"
@@ -155,6 +213,7 @@
 					<option value="">Anything</option>
 					<option value="none">No signup</option>
 					<option value="no-card">No card or deposit</option>
+					<option value="no-card-or-unknown">No card, or not stated</option>
 					<option value="no-id">No phone or ID</option>
 				</select>
 			</label>
@@ -170,7 +229,7 @@
 				>Price per month
 				<select bind:value={f.max} class={selectClass}>
 					<option value={0}>Any</option>
-					{#each [5, 10, 20, 50, 100] as n (n)}<option value={n}>Up to ${n}</option>{/each}
+					{#each PRICE_CAPS as n (n)}<option value={n}>Up to ${n}</option>{/each}
 				</select>
 			</label>
 			<label class="block text-sm text-ink-2"
@@ -218,21 +277,21 @@
 	</div>
 
 	<div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.9375rem] text-ink-2">
-		<p aria-live="polite">
+		<p aria-live="polite" tabindex="-1" bind:this={resultCount}>
 			{rows.length}
-			{rows.length === 1 ? 'provider' : 'providers'}{#if !f.sort}{f.view === 'free' ? '. No signup first, then account only, then phone, ID or card' : ", in the maintainer's order"}{/if}
+			{rows.length === 1 ? 'provider' : 'providers'}{#if !f.sort}{f.view === 'free' ? '. Ongoing offers first, then trials and promos, each with the least signup first' : ", in the maintainer's order"}{/if}
 		</p>
 		{#if active || f.q}
-			<button type="button" class="min-h-11 text-copper underline underline-offset-2" onclick={() => (f = { ...DEFAULTS, view: f.view })}>
+			<button type="button" class="min-h-11 text-copper underline underline-offset-2" onclick={clearFilters}>
 				Clear filters
 			</button>
 		{/if}
 	</div>
 
-	{#if unsure.length}
+	{#if unsure}
 		<p class="mb-3 rounded-lg bg-sunken px-3 py-2 text-[0.9375rem]">
-			{unsure.length} more {unsure.length === 1 ? 'provider does' : 'providers do'} not say whether a card is needed.
-			<button type="button" class="min-h-11 text-copper underline underline-offset-2" onclick={() => (f.needs = '')}>Show them too</button>
+			{unsure} more {unsure === 1 ? 'provider does' : 'providers do'} not say whether a card is needed.
+			<button type="button" class="min-h-11 text-copper underline underline-offset-2" onclick={() => refilter({ needs: 'no-card-or-unknown' })}>Show them too</button>
 		</p>
 	{/if}
 
@@ -247,7 +306,7 @@
 		{#each rows as row (row.provider.id)}
 			{const p = $derived(row.provider)}
 			{const o = $derived(row.offer)}
-			{const selected = $derived(picks.some((x) => x.id === p.id))}
+			{const selected = $derived(isPicked(p.id, o.key))}
 			{const age = $derived(freshness(p.checked, today))}
 			<li
 				class="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-3 py-4 lg:grid-cols-[3.5rem_minmax(0,3fr)_minmax(0,4fr)_minmax(0,3fr)_10rem] {selected
@@ -257,10 +316,11 @@
 				<label class="order-2 flex min-h-11 flex-col items-center gap-0.5 self-start pt-1 text-xs text-ink-2 lg:order-none">
 					<input
 						type="checkbox"
-						class="size-5 accent-copper"
+						class="size-5 accent-copper aria-disabled:opacity-50"
 						checked={selected}
-						disabled={!selected && picks.length >= MAX_COMPARE}
-						onchange={() => togglePick(row)}
+						aria-disabled={full && !picks.some((x) => x.id === p.id)}
+						aria-describedby={full && !picks.some((x) => x.id === p.id) ? 'pick-limit' : undefined}
+						onchange={(e) => togglePick(row, e.currentTarget)}
 					/>
 					Compare<span class="sr-only"> {p.name}</span>
 				</label>
@@ -276,7 +336,7 @@
 				<div class="order-3 col-span-2 lg:order-none lg:col-span-1">
 					<OfferFacts offer={o} />
 					{#if row.more}
-						<a class="mt-1 inline-block text-sm text-copper underline underline-offset-2" href={resolve('/provider/[id]', { id: p.id })}
+						<a class="mt-1 inline-block text-sm text-copper underline underline-offset-2" href={providerHref(p.id)}
 							>{row.more} more {f.view === 'free' ? (row.more === 1 ? 'free offer' : 'free offers') : row.more === 1 ? 'tier' : 'tiers'}</a
 						>
 					{/if}
@@ -296,7 +356,7 @@
 					<a class="btn btn-primary flex-1 text-center text-[0.9375rem] lg:w-full lg:flex-none" href={visitUrl(p, o)} rel={visitRel(p)} target="_blank">
 						Try it<span class="sr-only">: {p.name} (opens in a new tab)</span>
 					</a>
-					<a class="btn flex-1 text-[0.9375rem] lg:w-full lg:flex-none" href={resolve('/provider/[id]', { id: p.id })}>
+					<a class="btn flex-1 text-[0.9375rem] lg:w-full lg:flex-none" href={providerHref(p.id)}>
 						Details<span class="sr-only"> of {p.name}</span>
 					</a>
 					<p class="w-full text-sm text-ink-2 lg:text-center">
@@ -307,10 +367,16 @@
 		{:else}
 			<li class="py-12 text-center">
 				<p class="text-lg font-medium">Nothing matches these filters.</p>
-				<button type="button" class="btn mt-4" onclick={() => (f = { ...DEFAULTS, view: f.view })}>Clear filters</button>
+				<button type="button" class="btn mt-4" onclick={clearFilters}>Clear filters</button>
 			</li>
 		{/each}
 	</ul>
+	{#if mentions.length}
+		<p class="mt-4">
+			Not a match here, but the notes mention "{f.q.trim()}":
+			{#each mentions as p, i (p.id)}<a class="text-copper underline underline-offset-2" href={providerHref(p.id)}>{p.name}</a>{i < mentions.length - 1 ? ', ' : '.'}{/each}
+		</p>
+	{/if}
 	<p class="mt-3 text-sm text-ink-2">
 		Quotas stay in each provider's own unit. Credits, requests and tokens do not convert, so compare them with care.
 	</p>
@@ -331,20 +397,34 @@
 	{/each}
 </section>
 
+<section class="wrap mt-12" aria-labelledby="all-title">
+	<h2 id="all-title" class="text-xl font-semibold">Every provider, A to Z</h2>
+	<ul class="mt-2 flex flex-wrap gap-x-5">
+		{#each data.providers as p (p.id)}
+			<li><a class="inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={providerHref(p.id)}>{p.name}</a></li>
+		{/each}
+	</ul>
+</section>
+
+<p class="sr-only" role="status">{status}</p>
+
 {#if picks.length}
-	<div class="sticky bottom-0 z-20 mt-8 border-t border-line-strong bg-surface py-2">
-		<div class="wrap flex flex-wrap items-center gap-2 pe-20 2xl:pe-6">
-			<ul class="flex flex-1 flex-wrap gap-2">
+	<div class="sticky bottom-0 z-20 mt-8 border-t border-line-strong bg-surface py-2" bind:clientHeight={barHeight}>
+		{#if full}
+			<p id="pick-limit" class="wrap pb-1 text-sm text-ink-2">{MAX_COMPARE} of {MAX_COMPARE} picked. Remove one to add another.</p>
+		{/if}
+		<div class="wrap flex items-center gap-2 pe-20 2xl:pe-6">
+			<ul class="relative flex min-w-0 flex-1 gap-2 overflow-x-auto p-1">
 				{#each picked as c (c.provider.id)}
 					<li>
-						<button type="button" class="btn text-sm" onclick={() => (picks = picks.filter((x) => x.id !== c.provider.id))}>
-							{c.provider.name} <span aria-hidden="true">×</span><span class="sr-only">remove</span>
+						<button type="button" data-pick class="btn text-sm whitespace-nowrap" onclick={() => removePick(c.provider.id)}>
+							{c.provider.name}: {c.offer.label === 'Free offer' ? 'free' : c.offer.label} <span aria-hidden="true">×</span><span class="sr-only">remove</span>
 						</button>
 					</li>
 				{/each}
 			</ul>
 			{#if picks.length > 1}
-				<a class="btn btn-primary" href="{resolve('/compare')}?c={compareParam(picks)}">Compare {picks.length}</a>
+				<a class="btn btn-primary" href={compareHref(compareParam(picks))}>Compare {picks.length}</a>
 			{:else}
 				<span class="text-[0.9375rem] text-ink-2">Pick one more to compare</span>
 			{/if}

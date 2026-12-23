@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { parseProvider } from './data/load.js';
 import { compareParam, compareRows, parseCompare } from './compare.js';
-import { DEFAULTS, QUICK_PICKS, findRows, fromParams, hiddenByUnknownCard, toParams } from './finder.js';
+import { DEFAULTS, QUICK_PICKS, findRows, fromParams, hiddenByUnknownCard, noteMentions, toParams } from './finder.js';
+import { firstRequest } from './snippet.js';
 import { freshness, offersOf, visitRel, visitUrl } from './offers.js';
 
 const TODAY = '2026-12-23';
@@ -60,9 +61,11 @@ describe('findRows', () => {
 		expect(ids({ needs: 'no-card', models: ['kimi'] })).toEqual([]);
 	});
 
-	it('does not treat a silent page as "no card", and reports it instead', () => {
-		const f = { ...DEFAULTS, needs: /** @type {const} */ ('no-card') };
-		expect(hiddenByUnknownCard(all, f, TODAY).map((p) => p.id)).toEqual(['silent']);
+	it('does not treat a silent page as "no card", and counts it instead', () => {
+		expect(hiddenByUnknownCard(all, { ...DEFAULTS, needs: 'no-card' }, TODAY)).toBe(1);
+		// Accepting a silent page must not let a known card rule through.
+		expect(ids({ needs: 'no-card-or-unknown' })).toEqual(['keyless', 'silent', 'mixed']);
+		expect(ids({ needs: 'no-card-or-unknown', kind: ['ongoing'] })).toEqual(['keyless', 'silent']);
 	});
 
 	it('does not offer an own-app tier for outside coding tools', () => {
@@ -84,9 +87,20 @@ describe('findRows', () => {
 		expect(findRows([ending], DEFAULTS, '2027-01-01')).toHaveLength(0);
 	});
 
-	it('searches notes and family labels', () => {
-		expect(ids({ q: 'about keyless' })).toEqual(['keyless']);
-		expect(ids({ q: 'kimi' })).toEqual(['mixed']);
+	it('searches the shown offer only, and lists note mentions apart', () => {
+		const [row] = findRows([mixed], { ...DEFAULTS, q: 'kimi' }, TODAY);
+		expect(row.offer.label).toBe('Daily');
+		const claudePlan = make('both', `${plan('{ name: A, price: 1, currency: USD, quota: q }').replace('[glm]', '[claude]')}\nfree:\n${freeOffer('requires: [account]')}`);
+		expect(findRows([claudePlan], { ...DEFAULTS, q: 'claude' }, TODAY)).toEqual([]);
+		expect(findRows([claudePlan], { ...DEFAULTS, view: 'plans', q: 'claude' }, TODAY)).toHaveLength(1);
+		const f = { ...DEFAULTS, q: 'notes about keyless' };
+		expect(findRows(all, f, TODAY)).toEqual([]);
+		expect(noteMentions(all, f, TODAY).map((p) => p.id)).toEqual(['keyless']);
+	});
+
+	it('reads a tool name in the search box as that tool', () => {
+		expect(ids({ view: 'plans', q: 'Claude Code' })).toEqual(ids({ view: 'plans', tools: ['claude-code'] }));
+		expect(ids({ view: 'plans', q: 'cline' })).toEqual([]);
 	});
 
 	it('never lets a referral link change the order', () => {
@@ -109,23 +123,38 @@ describe('URL state', () => {
 
 	it('keeps default links clean and ignores bad values', () => {
 		expect(toParams(DEFAULTS).toString()).toBe('');
-		expect(fromParams(new URLSearchParams('view=x&needs=zzz&max=abc&models=nope,glm&sort=price'))).toEqual({
+		expect(fromParams(new URLSearchParams('view=x&needs=zzz&max=10&tools=codex&models=toString,glm,kimi&sort=price'))).toEqual({
 			...DEFAULTS,
 			models: ['glm']
 		});
+		expect(fromParams(new URLSearchParams('view=plans&max=7&tools=foo&kind=trial'))).toEqual({ ...DEFAULTS, view: 'plans' });
 	});
 });
 
 describe('compare', () => {
 	it('round-trips picks, skips unknown and repeated ids, and caps the count', () => {
-		const param = compareParam([{ id: 'paid', key: 'p0-1' }, { id: 'keyless', key: 'f0' }]);
-		const cols = parseCompare(`${param},nope.f0,paid.p0-0`, all, TODAY);
-		expect(cols.map((c) => `${c.provider.id}.${c.offer.key}`)).toEqual(['paid.p0-1', 'keyless.f0']);
-		expect(parseCompare('keyless,silent,mixed,paid,yuan', all, TODAY)).toHaveLength(4);
+		const param = compareParam([{ id: 'paid', key: 'plan-pro' }, { id: 'keyless', key: 'free' }]);
+		const { columns, missing } = parseCompare(`${param},nope.free,paid.plan-go`, all, TODAY);
+		expect(columns.map((c) => `${c.provider.id}.${c.offer.key}`)).toEqual(['paid.plan-pro', 'keyless.free']);
+		expect(missing).toBe(1);
+		expect(parseCompare('keyless,silent,mixed,paid,yuan', all, TODAY).columns).toHaveLength(4);
+	});
+
+	it('reports an offer that is gone and stays on the same kind of offer', () => {
+		const both = make('both', `${plan('{ name: A, price: 1, currency: USD, quota: q }')}\nfree:\n${freeOffer('requires: [account]')}`);
+		const { columns, missing } = parseCompare('both.plan-old', [both], TODAY);
+		expect([columns[0].offer.key, missing]).toEqual(['plan-a', 1]);
+	});
+
+	it('adds a bare id with the same kind of offer as the first column', () => {
+		const both = make('both', `${plan('{ name: A, price: 1, currency: USD, quota: q }')}\nfree:\n${freeOffer('requires: [account]')}`);
+		const keys = (/** @type {string} */ v) => parseCompare(v, [...all, both], TODAY).columns.map((c) => c.offer.key);
+		expect(keys('paid.plan-pro,both')).toEqual(['plan-pro', 'plan-a']);
+		expect(keys('keyless.free,both')).toEqual(['free', 'free']);
 	});
 
 	it('marks differing rows and hides rows nobody fills', () => {
-		const rows = compareRows(parseCompare('keyless,silent', all, TODAY));
+		const rows = compareRows(parseCompare('keyless,silent', all, TODAY).columns);
 		expect(rows.find((r) => r.label === 'Needed to start')?.differs).toBe(true);
 		expect(rows.find((r) => r.label === 'Price per month')?.differs).toBe(false);
 		expect(rows.some((r) => r.label === 'Promo')).toBe(false);
@@ -143,6 +172,17 @@ describe('offers', () => {
 		const p = { ...keyless, referral: { url: 'https://r.example/?ref=1' } };
 		expect([visitUrl(p), visitRel(p)]).toEqual(['https://r.example/?ref=1', 'sponsored noopener']);
 		expect([visitUrl(keyless), visitRel(keyless)]).toEqual(['https://keyless.example', 'noopener']);
+	});
+
+	it('turns a URL placeholder into a shell variable in the first request', () => {
+		const p = make('cf', "api: { openai: 'https://x.example/<ACCOUNT_ID>/v1' }\nfree:\n" + freeOffer('requires: [account], modelId: m'));
+		const request = firstRequest(offersOf(p, TODAY));
+		expect(request?.curl).toContain('"https://x.example/$ACCOUNT_ID/v1/chat/completions"');
+		expect(request?.variables).toEqual(['ACCOUNT_ID', 'API_KEY']);
+	});
+
+	it('rejects dates that do not exist', () => {
+		expect(() => make('bad', `free:\n${freeOffer("requires: [account], until: '2026-02-30'")}`)).toThrow(/real date/);
 	});
 
 	it('flags old checks', () => {

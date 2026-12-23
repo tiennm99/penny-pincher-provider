@@ -1,4 +1,4 @@
-import { ACCESS, FAMILIES, FREE_KINDS, REQUIRES } from './data/schema.js';
+import { ACCESS, FAMILIES, FREE_KINDS, REQUIRES } from './data/labels.js';
 import { DEFAULTS, findRows } from './finder.js';
 import { formatDate, formatPrice, quotaText, visitUrl } from './offers.js';
 import { SITE } from './site.js';
@@ -46,7 +46,7 @@ export function renderReadme(template, providers, tools) {
 			plans.map((row) => {
 				const { offer: o, provider: p } = row;
 				const promo = o.promo
-					? `<br><sub>${formatPrice(o.promo.price, o.currency)} promo${o.promo.until ? ` until ${formatDate(o.promo.until)}` : ''}</sub>`
+					? `<br><sub>${formatPrice(o.promo.price, o.currency)} promo: ${o.promo.note}${o.promo.until ? `, until ${formatDate(o.promo.until)}` : ''}</sub>`
 					: '';
 				return [
 					nameCell(row),
@@ -69,7 +69,9 @@ export function renderReadme(template, providers, tools) {
 						(o.access === 'any' ? '' : `. Use in: ${ACCESS[o.access].toLowerCase()}`) +
 						(row.more ? ` (+${row.more} more)` : ''),
 					families(o),
-					FREE_KINDS[o.kind ?? 'ongoing'] + (o.until ? ` until ${formatDate(o.until)}` : ''),
+					FREE_KINDS[o.kind ?? 'ongoing'] +
+						(o.until ? ` until ${formatDate(o.until)}` : '') +
+						(o.status === 'limited' ? ' (limited availability)' : ''),
 					(o.requires ?? []).map((r) => REQUIRES[r]).join(', '),
 					detailsCell(row),
 					formatDate(p.checked)

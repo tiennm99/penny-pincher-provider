@@ -1,4 +1,4 @@
-import { FAMILIES } from '#lib/data/schema.js';
+import { FAMILIES, TOOLS } from '#lib/data/labels.js';
 import { offersOf } from '#lib/offers.js';
 
 /**
@@ -9,7 +9,7 @@ import { offersOf } from '#lib/offers.js';
  * @property {'free' | 'plans'} view
  * @property {string} q
  * @property {string} sort key of SORTS for the open tab; empty is that tab's default
- * @property {'' | 'no-card' | 'no-id' | 'none'} needs signup friction, free offers only
+ * @property {'' | 'no-card' | 'no-card-or-unknown' | 'no-id' | 'none'} needs signup friction, free offers only
  * @property {string[]} kind free offer kinds
  * @property {'' | 'any' | 'tools'} access
  * @property {string[]} models model family slugs, any of
@@ -40,6 +40,9 @@ export const DEFAULTS = {
 	training: '',
 	noCn: false
 };
+
+/** Price caps offered in the plans tab, USD per month. */
+export const PRICE_CAPS = [5, 10, 20, 50, 100];
 
 export const SORTS = /** @type {const} */ ({
 	free: { '': 'Easiest to start', name: 'Name', checked: 'Recently checked' },
@@ -76,6 +79,7 @@ function matches(o, f) {
 		if (f.kind.length && !f.kind.includes(o.kind ?? '')) return false;
 		if (f.needs === 'none' && !needs.includes('none')) return false;
 		if (f.needs === 'no-card' && needs.some((n) => n === 'card' || n === 'deposit' || n === 'unknown')) return false;
+		if (f.needs === 'no-card-or-unknown' && needs.some((n) => n === 'card' || n === 'deposit')) return false;
 		if (f.needs === 'no-id' && needs.some((n) => n === 'phone' || n === 'real-name-id')) return false;
 		return true;
 	}
@@ -85,17 +89,34 @@ function matches(o, f) {
 	return true;
 }
 
-/** @param {Provider} p */
-const haystack = (p) =>
-	[
-		p.name,
-		p.summary,
-		p.notes,
-		...p.free.flatMap((o) => [o.name, o.catch, o.quota, ...o.models.map((m) => FAMILIES[m])]),
-		...p.plans.flatMap((o) => [o.name, o.catch, ...o.models.map((m) => FAMILIES[m])])
-	]
-		.join(' ')
-		.toLowerCase();
+/**
+ * Test one offer against the search box. Only facts of this offer count, so a search for
+ * a model never shows an offer without it.
+ * @param {string} q
+ * @returns {(p: Provider, o: Offer) => boolean}
+ */
+function searcher(q) {
+	const query = q.trim().toLowerCase();
+	const words = query.split(/\s+/).filter(Boolean);
+	const tool = Object.entries(TOOLS).find(([, label]) => label.toLowerCase() === query)?.[0];
+	return (p, o) => {
+		// "claude code" means the tool, not the Claude models plus the word "code".
+		if (tool && o.view === 'plans') return o.tools.some((t) => t === tool);
+		const text = [
+			p.name,
+			p.summary,
+			o.label,
+			o.quota,
+			o.catch,
+			o.modelId,
+			...o.models.map((m) => FAMILIES[m]),
+			...o.tools.map((t) => TOOLS[t])
+		]
+			.join(' ')
+			.toLowerCase();
+		return words.every((w) => text.includes(w));
+	};
+}
 
 /**
  * Lower is cheaper: solo before per-seat, USD before CNY, unpublished prices last.
@@ -139,19 +160,15 @@ function compareRanks(a, b) {
  * @returns {Row[]}
  */
 export function findRows(providers, f, today) {
-	const words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
+	const found = searcher(f.q);
 	const rank = f.view === 'free' ? easeRank : priceRank;
 	/** @type {Row[]} */
 	const rows = [];
 	for (const provider of providers) {
-		const found = offersOf(provider, today).filter((o) => matches(o, f));
-		if (!found.length) continue;
-		if (words.length) {
-			const text = haystack(provider);
-			if (!words.every((w) => text.includes(w))) continue;
-		}
-		const [offer] = found.toSorted((a, b) => compareRanks(rank(a), rank(b)));
-		rows.push({ provider, offer, more: found.length - 1 });
+		const offers = offersOf(provider, today).filter((o) => matches(o, f) && found(provider, o));
+		if (!offers.length) continue;
+		const [offer] = offers.toSorted((a, b) => compareRanks(rank(a), rank(b)));
+		rows.push({ provider, offer, more: offers.length - 1 });
 	}
 	const byName = (/** @type {Row} */ a, /** @type {Row} */ b) =>
 		a.provider.name.localeCompare(b.provider.name);
@@ -173,28 +190,29 @@ export function findRows(providers, f, today) {
 }
 
 /**
- * Providers dropped only because a page does not state the card rule, so a strict
- * "no card" filter does not hide them silently.
+ * How many more providers appear once a silent card rule is accepted, so the strict
+ * "no card" filter does not hide them without saying so.
  * @param {Provider[]} providers
  * @param {Filters} f
  * @param {string} today
  */
-export function hiddenByUnknownCard(providers, f, today) {
-	if (f.view !== 'free' || f.needs !== 'no-card') return [];
+export const hiddenByUnknownCard = (providers, f, today) =>
+	f.view === 'free' && f.needs === 'no-card'
+		? findRows(providers, { ...f, needs: 'no-card-or-unknown' }, today).length - findRows(providers, f, today).length
+		: 0;
+
+/**
+ * Providers whose notes mention the search but whose offers in the open tab do not match.
+ * Notes hold exact model versions, so these are worth a look, not a result.
+ * @param {Provider[]} providers
+ * @param {Filters} f
+ * @param {string} today
+ */
+export function noteMentions(providers, f, today) {
+	const words = f.q.toLowerCase().split(/\s+/).filter(Boolean);
+	if (!words.length) return [];
 	const shown = new Set(findRows(providers, f, today).map((r) => r.provider.id));
-	return findRows(providers, { ...f, needs: '' }, today)
-		.map((r) => r.provider)
-		.filter(
-			(p) =>
-				!shown.has(p.id) &&
-				offersOf(p, today).some(
-					(o) =>
-						matches(o, { ...f, needs: '' }) &&
-						o.requires?.includes('unknown') &&
-						!o.requires.includes('card') &&
-						!o.requires.includes('deposit')
-				)
-		);
+	return providers.filter((p) => !shown.has(p.id) && words.every((w) => p.notes.toLowerCase().includes(w)));
 }
 
 /**
@@ -218,7 +236,12 @@ export function toParams(f) {
  * @returns {Filters}
  */
 export function fromParams(params) {
-	const list = (/** @type {string} */ k) => (params.get(k) ?? '').split(',').filter(Boolean);
+	const list = (/** @type {string} */ k, /** @type {Record<string, string> | string[]} */ allowed) =>
+		(params.get(k) ?? '')
+			.split(',')
+			.filter((v) => (Array.isArray(allowed) ? allowed.includes(v) : Object.hasOwn(allowed, v)))
+			// Each control picks one value; keeping more would filter by something not shown.
+			.slice(0, 1);
 	/**
 	 * @template {string} T
 	 * @param {string} k
@@ -227,18 +250,18 @@ export function fromParams(params) {
 	 */
 	const one = (k, allowed, fallback) => allowed.find((v) => v === params.get(k)) ?? fallback;
 	const view = one('view', ['free', 'plans'], DEFAULTS.view);
-	const max = Number(params.get('max'));
+	const free = view === 'free';
 	return {
 		view,
 		q: params.get('q') ?? '',
 		sort: one('sort', Object.keys(SORTS[view]), ''),
-		needs: one('needs', ['', 'no-card', 'no-id', 'none'], ''),
-		kind: list('kind').filter((k) => KIND_RANK.includes(k)),
+		needs: free ? one('needs', ['', 'no-card', 'no-card-or-unknown', 'no-id', 'none'], '') : '',
+		kind: free ? list('kind', KIND_RANK) : [],
 		access: one('access', ['', 'any', 'tools'], ''),
-		models: list('models').filter((m) => m in FAMILIES),
+		models: list('models', FAMILIES),
 		api: one('api', ['', 'openai', 'anthropic'], ''),
-		tools: list('tools'),
-		max: Number.isFinite(max) && max > 0 ? max : 0,
+		tools: free ? [] : list('tools', TOOLS),
+		max: free ? 0 : (PRICE_CAPS.find((n) => String(n) === params.get('max')) ?? 0),
 		training: one('training', ['', 'never', 'opt-out'], ''),
 		noCn: params.get('noCn') === '1'
 	};

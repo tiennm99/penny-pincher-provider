@@ -1,7 +1,8 @@
 <script>
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
-	import { CHANGE_KINDS } from '#lib/data/schema.js';
+	import { providerHref } from '#lib/links.js';
+	import { CHANGE_KINDS } from '#lib/data/labels.js';
 	import { formatDate, notOver, todayUtc } from '#lib/offers.js';
 	import Seo from '#lib/components/Seo.svelte';
 
@@ -29,7 +30,7 @@
 			<ul class="mt-3 divide-y divide-line border-y border-line">
 				{#each ending as d (d.id + d.what)}
 					<li class="flex flex-wrap justify-between gap-x-4 py-2.5">
-						<span><a class="font-medium underline-offset-4 hover:underline" href={resolve('/provider/[id]', { id: d.id })}>{d.name}</a>: {d.what}</span>
+						<span><a class="font-medium underline-offset-4 hover:underline" href={providerHref(d.id)}>{d.name}</a>: {d.what}</span>
 						<span class="text-warn">until {formatDate(d.until)}</span>
 					</li>
 				{/each}
@@ -52,7 +53,7 @@
 			{#each changes as c (c.id + c.date + c.note)}
 				<li class="grid gap-x-4 py-3 sm:grid-cols-[7.5rem_1fr]">
 					<time class="text-ink-2" datetime={c.date}>{formatDate(c.date)}</time>
-					<p><a class="font-medium underline-offset-4 hover:underline" href={resolve('/provider/[id]', { id: c.id })}>{c.name}</a>: {c.note}</p>
+					<p><a class="font-medium underline-offset-4 hover:underline" href={providerHref(c.id)}>{c.name}</a>: {c.note}</p>
 				</li>
 			{:else}
 				<li class="py-6 text-ink-2">No changes of this kind recorded yet.</li>

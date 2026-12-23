@@ -31,11 +31,10 @@
 	--dur: 160ms;
 }
 
-[data-theme='light'] {
-	color-scheme: light;
-}
-[data-theme='dark'] {
-	color-scheme: dark;
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--dur: 0ms;
+	}
 }
 
 @theme inline {
@@ -87,11 +86,6 @@
 	}
 	::selection {
 		background: var(--copper-soft);
-	}
-	@media (prefers-reduced-motion: reduce) {
-		:root {
-			--dur: 0ms;
-		}
 	}
 }
 
@@ -207,6 +201,7 @@
 		font-size: 0.875em;
 	}
 	.notes .table-scroll {
+		position: relative;
 		overflow-x: auto;
 	}
 	.notes table {

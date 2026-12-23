@@ -1,4 +1,5 @@
 // Validate every provider file, or with --stale list what needs a re-check.
+import { offersOf } from '../src/lib/offers.js';
 import { loadOrder, loadProviders, loadTools } from '../src/lib/data/load.js';
 
 const DAY = 86_400_000;
@@ -13,6 +14,9 @@ try {
 	for (const p of providers) {
 		// Checks may be dated one day ahead of UTC by maintainers east of it.
 		if (daysFromNow(p.checked) > 1) problems.push(`${p.id}: checked date is in the future`);
+		const keys = offersOf(p, today).map((o) => o.key);
+		const repeated = keys.find((k, i) => keys.indexOf(k) !== i);
+		if (repeated) problems.push(`${p.id}: two offers share the name "${repeated}"; compare links need them to differ`);
 	}
 	for (const [list, ids] of Object.entries(loadOrder())) {
 		for (const id of ids)

@@ -16,6 +16,9 @@ tables and the site are generated from these files, so never edit the tables in 
 `src/lib/data/schema.js` defines every field, allowed value and length limit, and `npm run data:check` enforces them.
 
 - **One offer, one set of facts.** A provider can have several plans and free offers. Never mix facts of two offers.
+- **Tiers with different model families are separate `plans` entries.** Every tier of a plan is shown with that plan's
+  `models`, so a cheap tier must not inherit a model only the expensive tier has.
+- Shared compare links are built from the names of plans, tiers and free offers. Renaming one breaks old links to it.
 - **Do not turn silence into a promise.** If a page does not say whether a card is needed, add `unknown` to `requires`.
   Leave `training` out unless the terms or docs answer it.
 - **Keep the provider's own unit** in `quota` and `limits`. Do not convert credits, requests or tokens. Write
@@ -42,6 +45,7 @@ The site marks a provider "May be out of date" 46 days after its last check, and
 
 ## Order
 
-The free list opens with the offers that ask for the least: no signup, then an account, then a phone number, ID or card.
+The free list shows ongoing offers first, then trials, then promos. Within each, the least signup comes first: no signup,
+an account, a phone number or ID, then a card or deposit. Offers with limited availability come last.
 `data/order.json` holds the maintainer's order, which is the default for plans and the tie-breaker for free offers.
 Providers it does not name come last.

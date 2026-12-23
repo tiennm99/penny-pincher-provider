@@ -1,6 +1,6 @@
 <script>
-	/** @type {{text: string | (() => string), label?: string}} */
-	let { text, label = 'Copy' } = $props();
+	/** @type {{text: string | (() => string), label?: string, what?: string}} */
+	let { text, label = 'Copy', what = '' } = $props();
 	let state = $state('');
 
 	async function copy() {
@@ -15,5 +15,5 @@
 </script>
 
 <button type="button" class="btn shrink-0 text-sm" onclick={copy}>
-	<span aria-live="polite">{state || label}</span>
+	<span aria-live="polite">{state || label}</span>{#if what}<span class="sr-only"> {what}</span>{/if}
 </button>

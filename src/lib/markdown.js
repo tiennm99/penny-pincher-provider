@@ -19,7 +19,11 @@ const marked = new Marked({
 	hooks: {
 		postprocess: (html) =>
 			html
-				.replaceAll('<table>', '<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>')
+				.replace(/<table>\s*<thead>([\s\S]*?)<\/thead>/g, (all, head) => {
+					const columns = [...head.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim());
+					const name = `Table: ${columns.filter(Boolean).join(', ')}`.replaceAll('"', '&quot;');
+					return `<div class="table-scroll" tabindex="0" role="region" aria-label="${name}">${all}`;
+				})
 				.replaceAll('</table>', '</table></div>')
 	}
 });

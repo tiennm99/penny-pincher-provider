@@ -3,12 +3,12 @@ name: Token Harbor
 url: https://tokenharbor.ai/pricing
 summary: Small model gateway with cheap monthly passes and a few opt-in free models
 plans:
-  - name: Token Harbor Pass
+  - name: Agent
     access: any
     tools: [claude-code, codex, cursor, cline, opencode]
-    models: [deepseek, glm, qwen, minimax, mimo, gpt, claude, gemini, grok, kimi, step, mistral, other]
+    models: [deepseek, glm, qwen, minimax, gpt, claude, other]
     training: varies
-    catch: Usage is released in quarters every 7 days and unused room is lost. Claude Opus, Sonnet and Fable need Frontier.
+    catch: Usage is released in quarters every 7 days and unused room is lost. The only Claude model is Haiku.
     tiers:
       - name: Agent
         price: 1.99
@@ -19,11 +19,25 @@ plans:
           price: 0.99
           until: null
           note: First month only
+  - name: Office
+    access: any
+    tools: [claude-code, codex, cursor, cline, opencode]
+    models: [deepseek, glm, qwen, minimax, mimo, gpt, claude, gemini, grok, step, mistral, other]
+    training: varies
+    catch: Usage is released in quarters every 7 days and unused room is lost. The only Claude model is Haiku.
+    tiers:
       - name: Office
         price: 9.99
         currency: USD
         quota: $35 of model usage
         limits: $8.75 per 7 days
+  - name: Frontier
+    access: any
+    tools: [claude-code, codex, cursor, cline, opencode]
+    models: [deepseek, glm, qwen, minimax, mimo, gpt, claude, gemini, grok, kimi, step, mistral, other]
+    training: varies
+    catch: Usage is released in quarters every 7 days and unused room is lost.
+    tiers:
       - name: Frontier
         price: 99
         currency: USD

@@ -1,80 +1,5 @@
 import { z } from 'zod';
-
-/** Model families used by filters. Exact versions belong in the markdown notes. */
-export const FAMILIES = /** @type {const} */ ({
-	claude: 'Claude',
-	gpt: 'GPT',
-	'gpt-oss': 'gpt-oss',
-	gemini: 'Gemini',
-	gemma: 'Gemma',
-	grok: 'Grok',
-	deepseek: 'DeepSeek',
-	glm: 'GLM',
-	kimi: 'Kimi',
-	qwen: 'Qwen',
-	minimax: 'MiniMax',
-	mimo: 'MiMo',
-	hunyuan: 'Hunyuan (Hy)',
-	step: 'Step',
-	doubao: 'Doubao / Seed',
-	nemotron: 'Nemotron',
-	mistral: 'Mistral',
-	llama: 'Llama',
-	other: 'Other'
-});
-
-/** Where an offer may be used. */
-export const ACCESS = /** @type {const} */ ({
-	any: 'Any code',
-	'ai-tools': 'AI coding tools only',
-	'own-app': 'Its own app only',
-	unknown: 'Not stated'
-});
-
-/** Coding tools a plan can name. */
-export const TOOLS = /** @type {const} */ ({
-	'claude-code': 'Claude Code',
-	codex: 'Codex',
-	cursor: 'Cursor',
-	cline: 'Cline',
-	opencode: 'OpenCode'
-});
-
-/** What a visitor must hand over before a free offer works. */
-export const REQUIRES = /** @type {const} */ ({
-	none: 'No signup',
-	account: 'Account',
-	phone: 'Phone number',
-	'real-name-id': 'Real-name ID',
-	'linked-account': 'Linked account',
-	card: 'Card on file',
-	deposit: 'Deposit first',
-	unknown: 'Card rule not stated'
-});
-
-export const FREE_KINDS = /** @type {const} */ ({
-	ongoing: 'Ongoing',
-	trial: 'One-time trial',
-	promo: 'Limited promo'
-});
-
-/** Whether the terms let the provider train on prompts. */
-export const TRAINING = /** @type {const} */ ({
-	never: 'Says no',
-	'opt-out': 'Yes, can opt out',
-	yes: 'Yes, terms allow it',
-	varies: 'Depends on model',
-	unknown: 'Not checked'
-});
-
-export const CHANGE_KINDS = /** @type {const} */ ({
-	added: 'Added',
-	price: 'Price',
-	quota: 'Quota',
-	access: 'Access',
-	free: 'Free offer',
-	ended: 'Ended'
-});
+import { ACCESS, CHANGE_KINDS, FAMILIES, FREE_KINDS, REQUIRES, TOOLS, TRAINING } from './labels.js';
 
 /**
  * @template {Record<string, string>} T
@@ -84,10 +9,7 @@ const keys = (labels) =>
 	z.enum(/** @type {[keyof T & string, ...(keyof T & string)[]]} */ (Object.keys(labels)));
 
 const httpsUrl = z.string().regex(/^https:\/\/\S+$/, 'must be an https URL');
-const day = z
-	.string()
-	.regex(/^\d{4}-\d{2}-\d{2}$/, 'must be YYYY-MM-DD')
-	.refine((d) => !Number.isNaN(Date.parse(d)), 'is not a real date');
+const day = z.iso.date('must be a real date, YYYY-MM-DD');
 const api = z.strictObject({
 	openai: z.union([httpsUrl, z.literal(true)]).optional(),
 	anthropic: z.union([httpsUrl, z.literal(true)]).optional()
