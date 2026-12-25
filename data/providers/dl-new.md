@@ -7,7 +7,8 @@ plans:
     access: any
     tools: [claude-code, codex, cline, opencode]
     models: [deepseek]
-    catch: DeepSeek only. When the weekly allowance runs out, requests pause until Monday; there is no overage.
+    training: never
+    catch: DeepSeek only. Assumes 95.5% cached tokens; with no caching, 25M is about 1.6M. Requests pause at the limit until Monday.
     tiers:
       - name: Lite
         price: 3
@@ -18,7 +19,8 @@ plans:
     access: any
     tools: [claude-code, codex, cline, opencode]
     models: [deepseek, hunyuan, glm]
-    catch: One weekly budget shared by DeepSeek, Hy4 and GLM at fixed rates, each with its own cap. No Kimi.
+    training: never
+    catch: Assumes 95.5% cached tokens; with no caching, 62M DeepSeek is about 4M. DeepSeek, Hy4 and GLM share one weekly budget.
     tiers:
       - name: Starter
         price: 7
@@ -30,7 +32,8 @@ plans:
     access: any
     tools: [claude-code, codex, cline, opencode]
     models: [deepseek, hunyuan, glm, kimi]
-    catch: One weekly budget shared by DeepSeek, Hy4 and GLM at fixed rates; Kimi is a separate weekly allowance.
+    training: never
+    catch: Assumes 95.5% cached tokens; with no caching, 300M DeepSeek is about 19M. DeepSeek, Hy4 and GLM share one weekly budget.
     tiers:
       - name: Plus
         price: 20
@@ -48,7 +51,8 @@ plans:
     access: any
     tools: [claude-code, codex, cline, opencode]
     models: [deepseek]
-    catch: DeepSeek only, served at up to 1,200 tokens a second. No first-month discount.
+    training: never
+    catch: DeepSeek only. Assumes 95.5% cached tokens; with no caching, 120M is about 7.7M. No first-month discount.
     tiers:
       - name: Ultra Fast Plus
         price: 60
@@ -73,7 +77,8 @@ free:
     access: any
     models: [deepseek]
     modelId: deepseek/deepseek-v4.1-flash-1214
-    catch: Sign in with GitHub; the account must pass an age check, and it is one free account per person.
+    training: never
+    catch: Assumes 95.5% cached tokens; with no caching, 10M is about 641K. Your GitHub account must pass an age check.
 api:
   openai: https://api.dl.new/v1
   anthropic: https://api.dl.new/anthropic
@@ -83,15 +88,16 @@ sources:
   - https://dl.new/docs
   - https://api.dl.new/v1/plans
   - https://dl.new/llms.txt
-checked: 2026-12-23
+  - https://dl.new/privacy
+checked: 2026-12-25
 changes:
-  - date: 2026-12-23
+  - date: 2026-12-25
     kind: added
-    note: Added to the list
+    note: Added flat plans from $3 a month, and a free weekly DeepSeek allowance
 ---
 
 Token figures are dl.new's own, in real tokens with 95.5% caching applied: cached input counts 2%, fresh input and output
-count in full. All allowances reset Monday 00:00 UTC; at the limit requests pause until the reset, with no overage charges.
+count in full. With no caching, about 6.4% of each figure is left. All allowances reset Monday 00:00 UTC; at the limit requests pause until the reset, with no overage charges.
 
 ### Weekly budget on Starter, Plus and Max
 
@@ -105,7 +111,14 @@ its own cap. Kimi K3.1 is a separate weekly allowance on Plus (1.5M) and Max (4M
 | GLM 5.3 Flash | 20M | 90M | 300M |
 | Kimi K3.1 (on top) | none | 1.5M | 4M |
 
-The 50% first-month offer applies to Starter, Plus and Max, not to Lite or Ultra Fast.
+The 50% first-month offer applies to Starter, Plus and Max, not to Lite or Ultra Fast. Paid plans have double weekly limits until
+January 1, 2027; the figures here are the regular ones. Free is one account per person. Ultra Fast runs at up to 1,200 tokens a second.
+
+### Your data
+
+dl.new does not store prompts or responses. Its [trust page](https://dl.new/trust) quotes the no-training policy of each company
+that serves the models. On Free, an automated check reads parts of some messages, and dl.new keeps a short description of the
+session with a safety label for 90 days.
 
 ### Setup
 
