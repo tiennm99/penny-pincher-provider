@@ -5,7 +5,7 @@ Free LLM APIs and cheap AI coding plans, checked against the providers' own page
 **[Find, filter and compare them on the site](https://tiennm99.github.io/penny-pincher-provider/)**. This page is the short version: click a provider to try it,
 or "Details" for limits, base URLs, data policy and sources.
 
-[Paid plans](#paid-plans) (40) · [Free offers](#free-offers) (57) ·
+[Paid plans](#paid-plans) (41) · [Free offers](#free-offers) (58) ·
 [What changed](https://tiennm99.github.io/penny-pincher-provider/changes/) · [Compare two](https://tiennm99.github.io/penny-pincher-provider/compare/)
 
 ## Paid plans
@@ -37,6 +37,7 @@ Monthly list price of the cheapest open tier. Quotas use each provider's own uni
 | **[Charm Hyper](https://hyper.charm.land)** | $10 | Shred: Diet: 180 Hypercredits per week (about $9) | Any code | DeepSeek, GLM, Kimi, Qwen +4 | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/charm-hyper/) | Dec 23, 2026 |
 | **[Claude (Anthropic)](https://claude.com/pricing)** | $20 | Claude: Pro: More than the free plan, size not published | Its own app only | Claude | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/claude/) | Dec 23, 2026 |
 | **[Devin (Windsurf)](https://devin.ai/pricing)** | $20 | Devin: Pro: Daily and weekly usage quota, size not published | Its own app only | Claude, GPT, Gemini, Grok +4 | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/devin/) | Dec 23, 2026 |
+| **[dl.new](https://dl.new/pricing)** | $3 | Lite: 25M DeepSeek tokens a week (95.5% caching applied) | Any code | DeepSeek | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/dl-new/) | Dec 25, 2026 |
 | **[EmpirioLabs AI](https://docs.empiriolabs.ai/plans)** | $19.9 | Subscription plans: Lite: 12M standard + 1.5M premium tokens per week | Any code | DeepSeek, GLM, Kimi, Qwen +7 | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/empiriolabs/) | Dec 23, 2026 |
 | **[Experiential Labs](https://docs.experientiallabs.ai/kb/plans-and-pricing)** | $20 | Experiential: Pro: 1,000 credits ($10 of usage) | Any code | Claude, GPT, Gemini, Grok +12 | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/experiential-labs/) | Dec 23, 2026 |
 | **[Fireworks AI](https://docs.fireworks.ai/nexus/plans)** | $8 | Nexus: Pro: Amount not published | Not stated | GLM, Kimi, DeepSeek | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/fireworks/) | Dec 23, 2026 |
@@ -75,6 +76,7 @@ The easiest offer to start with from each provider. "Card rule not stated" means
 | **[GitHub Copilot](https://github.com/features/copilot/plans)** | 2,000 completions per month, plus a small AI credit allowance of unstated size. Use in: its own app only | Claude, GPT | Ongoing | Account | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/github-copilot/) | Dec 23, 2026 |
 | **[Google AI Studio](https://aistudio.google.com/)** | Amount not published | Gemini, Gemma | Ongoing | Account | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/google-ai-studio/) | Dec 23, 2026 |
 | **[OrcaRouter](https://www.orcarouter.ai/ref/ref_3976ba42abf37dc55c1d)** | 10 requests a minute and 50 a day per model, more after $20 in payments | DeepSeek, GLM | Ongoing | Account, Linked account | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/orcarouter/) | Dec 23, 2026 |
+| **[dl.new](https://dl.new/free)** | 10M DeepSeek tokens a week (95.5% caching applied) | DeepSeek | Ongoing | Account, Linked account | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/dl-new/) | Dec 25, 2026 |
 | **[Vaaya](https://vaaya.ai/free-llm-api)** | 200K tokens a day, 30 requests a minute (+1 more) | DeepSeek, gpt-oss, Gemma | Ongoing | Account, Linked account | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/vaaya/) | Dec 23, 2026 |
 | **[OpenCode](https://opencode.ai/docs/console/models/)** | Daily request limit, number not published. Use in: its own app only | DeepSeek, Hunyuan (Hy), MiMo, Nemotron +1 | Ongoing | Account, Card rule not stated | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/opencode/) | Dec 23, 2026 |
 | **[SiliconFlow](https://siliconflow.cn/pricing)** | Selected small models at ¥0, from 1,000 RPM and 50,000 TPM (+1 more) | Qwen, GLM, DeepSeek, Hunyuan (Hy) | Ongoing | Account, Real-name ID, Card rule not stated | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/siliconflow/) | Dec 23, 2026 |
