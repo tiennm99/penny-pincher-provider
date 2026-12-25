@@ -5,7 +5,7 @@ Free LLM APIs and cheap AI coding plans, checked against the providers' own page
 **[Find, filter and compare them on the site](https://tiennm99.github.io/penny-pincher-provider/)**. This page is the short version: click a provider to try it,
 or "Details" for limits, base URLs, data policy and sources.
 
-[Paid plans](#paid-plans) (39) · [Free offers](#free-offers) (56) ·
+[Paid plans](#paid-plans) (40) · [Free offers](#free-offers) (57) ·
 [What changed](https://tiennm99.github.io/penny-pincher-provider/changes/) · [Compare two](https://tiennm99.github.io/penny-pincher-provider/compare/)
 
 ## Paid plans
@@ -32,6 +32,7 @@ Monthly list price of the cheapest open tier. Quotas use each provider's own uni
 | **[LLM Gateway](https://llmgateway.io/?ref=jdsmz02j3nmaB9BqziZt)** | $29 | DevPass: Lite: $58 of model usage per month | Any code | Claude, GPT, gpt-oss, Gemini +14 | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/llm-gateway/) | Dec 23, 2026 |
 | **[Kiro](https://kiro.dev/pricing/)** | $20<br><sub>$0 promo: First upgrade only: rest of the month free, plus 500 trial credits. Card needed.</sub> | Pro: 1,000 credits per month | Its own app only | Claude, GPT, Grok, Kimi +5 | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/kiro/) | Dec 23, 2026 |
 | **[Agnes AI](https://agnes-ai.com/en/docs/tokenplan)** | $2.99 | Agent Plan: Lite: 20,000 Credits per month | Any code | Other | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/agnes/) | Dec 23, 2026 |
+| **[Ant Digital DTMaaS](https://maas.antdigital.com/pricing)** | ¥29 | Token Plan for Agent: Go: 3,750 credits per month | Any code | DeepSeek, GLM, Kimi, Qwen +3 | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/ant-digital/) | Dec 25, 2026 |
 | **[Baidu Qianfan](https://cloud.baidu.cn/doc/qianfan/s/Dmrabu8b6)** | ¥9.9<br><sub>¥4.9 promo: Points billing only. Order by 23:59 Beijing time, until Dec 31, 2026</sub> | Token Plan Personal: Mini: 10M tokens or 1,400 points per month | AI coding tools only | GLM, DeepSeek, Other | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/baidu-qianfan/) | Dec 23, 2026 |
 | **[Charm Hyper](https://hyper.charm.land)** | $10 | Shred: Diet: 180 Hypercredits per week (about $9) | Any code | DeepSeek, GLM, Kimi, Qwen +4 | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/charm-hyper/) | Dec 23, 2026 |
 | **[Claude (Anthropic)](https://claude.com/pricing)** | $20 | Claude: Pro: More than the free plan, size not published | Its own app only | Claude | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/claude/) | Dec 23, 2026 |
@@ -105,6 +106,7 @@ The easiest offer to start with from each provider. "Card rule not stated" means
 | **[Amazon Bedrock](https://aws.amazon.com/free/)** | $100 in AWS credits, up to $100 more for setup tasks, for 6 months | DeepSeek, GLM, Kimi, Qwen +8 | One-time trial | Account | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/amazon-bedrock/) | Dec 23, 2026 |
 | **[Tencent Cloud TokenHub](https://cloud.tencent.com/document/product/1823/130053)** | 1M tokens for each language and multimodal-understanding model, valid 1 year. Use in: not stated (+1 more) | Hunyuan (Hy), GLM, Kimi, DeepSeek +2 | One-time trial until Dec 31, 2026 | Account, Real-name ID, Card rule not stated | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/tencent-cloud/) | Dec 23, 2026 |
 | **[Alibaba Cloud Model Studio](https://www.alibabacloud.com/campaign/benefits?referral_code=A92LU5)** | Typically 1M tokens per model, valid 90 days | Qwen | One-time trial | Account, Card rule not stated | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/alibaba-cloud/) | Dec 23, 2026 |
+| **[Ant Digital DTMaaS](https://maas.antdigital.com/pricing)** | 1,000 credits, once per new customer | DeepSeek, GLM, Kimi, Qwen +3 | One-time trial | Account, Card rule not stated | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/ant-digital/) | Dec 25, 2026 |
 | **[Qoder](https://docs.qoder.com/account/pricing)** | 300 Credits, valid 14 days. Use in: its own app only | Qwen, DeepSeek, GLM, Kimi +1 | One-time trial | Account, Card rule not stated | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/qoder/) | Dec 23, 2026 |
 | **[Cerebras Cloud](https://cloud.cerebras.ai)** | $5 of credits, valid 30 days | gpt-oss, Qwen, Other | One-time trial | Account, Card on file | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/cerebras/) | Dec 23, 2026 |
 | **[Scaleway Generative APIs](https://www.scaleway.com/en/generative-apis/)** | 1,000,000 tokens plus 60 minutes of audio transcription | GLM, DeepSeek, Qwen, Gemma +3 | One-time trial | Account, Card on file | [Details](https://tiennm99.github.io/penny-pincher-provider/provider/scaleway/) | Dec 23, 2026 |
