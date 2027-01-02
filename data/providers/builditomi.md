@@ -1,7 +1,7 @@
 ---
 name: BuildItOmi (Arka API)
 url: https://arka.builditomi.com
-summary: Own model Arka 1.3 Max over an OpenAI-compatible API, with a one-time token grant
+summary: Arka 1.3 Max, which it describes as its own model, over an OpenAI-compatible API, with a one-time token grant
 free:
   - kind: trial
     url: https://arka.builditomi.com/keys
@@ -20,6 +20,7 @@ sources:
   - https://arka.builditomi.com/limits
   - https://arka.builditomi.com/billing
   - https://api.builditomi.com/v1/models
+  - https://builditomi.com/legal/privacy
 checked: 2027-01-01
 changes:
   - date: 2027-01-01
@@ -27,8 +28,8 @@ changes:
     note: Added the one-time grant of 10M tokens for Arka 1.3 Max
 ---
 
-Arka 1.3 Max is BuildItOmi's own, proprietary model. It reads text, images and audio and writes text, with 262,144 tokens of
-context. Sign up with an account; no card and no phone number are needed.
+BuildItOmi describes Arka 1.3 Max as its own, proprietary model. It reads text, images and audio and writes text, with
+262,144 tokens of context. Sign up with an account; no card and no phone number are needed.
 
 ### Models
 
@@ -36,4 +37,5 @@ context. Sign up with an account; no card and no phone number are needed.
 |---|---|---|
 | `arka-1.3-max` | $0.10 / $0.40 | 262K |
 
-It works on `/v1/chat/completions`, `/v1/responses` (Codex) and `/v1/messages` (Claude Code). Requests and answers are not stored.
+It works on `/v1/chat/completions`, `/v1/responses` (Codex) and `/v1/messages` (Claude Code). BuildItOmi says requests and answers are
+not stored.
